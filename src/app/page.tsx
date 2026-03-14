@@ -29,13 +29,16 @@ export default function LandingPage() {
       
       {/* 1. Header */}
       <header className={cn(
-        "fixed top-0 left-0 right-0 z-50 transition-all duration-500 py-6 px-6 md:px-12 flex items-center justify-between",
-        scrolled ? "luxury-blur-header border-b border-white/5 py-4" : "bg-transparent"
+        "fixed top-0 left-0 right-0 z-50 transition-all duration-500 py-4 px-6 md:px-12 flex items-center justify-between",
+        scrolled ? "luxury-blur-header border-b border-white/5 py-3" : "bg-transparent"
       )}>
         <div className="flex-1 hidden md:block"></div>
-        <div className="flex flex-col items-center gap-2 group cursor-pointer">
+        <div className="flex flex-col items-center group cursor-pointer">
           {logoImg && (
-            <div className="relative w-14 h-14 transition-transform duration-700 group-hover:scale-110">
+            <div className={cn(
+              "relative transition-all duration-700 group-hover:scale-105",
+              scrolled ? "w-20 h-20" : "w-32 h-32"
+            )}>
               <Image
                 src={logoImg.imageUrl}
                 alt="Montalcino Society Logo"
@@ -45,9 +48,6 @@ export default function LandingPage() {
               />
             </div>
           )}
-          <span className="font-headline tracking-[3px] text-[10px] font-bold uppercase hidden sm:block">
-            MONTALCINO SOCIETY <span className="text-aged-gold/70">— Members' Club</span>
-          </span>
         </div>
         <div className="flex-1 flex justify-end">
           <Button variant="outline" size="sm" className="sharp-button text-xs font-bold border-aged-gold/50 text-aged-gold hover:bg-aged-gold hover:text-forest-green transition-all duration-300">
@@ -227,34 +227,28 @@ export default function LandingPage() {
       </section>
 
       {/* 7. Footer */}
-      <footer className="py-20 px-6 border-t border-white/5 bg-forest-green flex flex-col items-center">
-        <div className="max-w-6xl w-full flex flex-col md:flex-row items-center justify-between gap-16">
-          <div className="flex flex-col items-center md:items-start gap-6">
-            <div className="flex flex-col items-center md:items-start gap-3">
-              {logoImg && (
-                <div className="relative w-12 h-12">
-                  <Image
-                    src={logoImg.imageUrl}
-                    alt="Montalcino Society Logo"
-                    fill
-                    className="object-contain"
-                  />
-                </div>
-              )}
-              <span className="font-headline tracking-[4px] text-[10px] font-bold uppercase mt-2">
-                MONTALCINO SOCIETY
-              </span>
+      <footer className="py-24 px-6 border-t border-white/5 bg-forest-green flex flex-col items-center">
+        <div className="max-w-6xl w-full flex flex-col items-center gap-12">
+          {logoImg && (
+            <div className="relative w-24 h-24">
+              <Image
+                src={logoImg.imageUrl}
+                alt="Montalcino Society Logo"
+                fill
+                className="object-contain"
+              />
             </div>
-            <p className="text-[9px] uppercase tracking-[2px] text-off-white/20 text-center md:text-left">
-              © 2024 MONTALCINO SOCIETY. TODOS OS DIREITOS RESERVADOS.
-            </p>
-          </div>
-
+          )}
+          
           <nav className="flex flex-wrap justify-center items-center gap-10 text-[10px] uppercase tracking-[3px] text-off-white/40 font-bold">
             <a href="#" className="hover:text-aged-gold transition-colors">Privacidade</a>
             <a href="#" className="hover:text-aged-gold transition-colors">Termos</a>
             <a href="#" className="hover:text-aged-gold transition-colors">Contato</a>
           </nav>
+
+          <p className="text-[9px] uppercase tracking-[2px] text-off-white/20 text-center">
+            © 2024 MONTALCINO SOCIETY. TODOS OS DIREITOS RESERVADOS.
+          </p>
         </div>
       </footer>
     </div>
