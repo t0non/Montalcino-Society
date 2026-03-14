@@ -1,18 +1,37 @@
 
 "use client";
 
-import React, { useRef } from 'react';
+import React, { useRef, useState, useEffect } from 'react';
 import Image from 'next/image';
 import { Button } from '@/components/ui/button';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { Star, ShieldCheck, Truck, Crown, Gem, AlertCircle } from 'lucide-react';
 import { motion, useScroll, useTransform } from 'framer-motion';
 
+interface Particle {
+  width: string;
+  height: string;
+  top: string;
+  left: string;
+}
+
 export default function LandingPage() {
   const heroImg = PlaceHolderImages.find(img => img.id === 'hero-perfume');
   const logoImg = PlaceHolderImages.find(img => img.id === 'logo-montalcino');
   const collectionImg = PlaceHolderImages.find(img => img.id === 'perfume-collection');
   const invitationImg = PlaceHolderImages.find(img => img.id === 'invitation-envelope');
+
+  const [particles, setParticles] = useState<Particle[]>([]);
+
+  useEffect(() => {
+    const generatedParticles = Array.from({ length: 40 }).map(() => ({
+      width: Math.random() * 2 + 'px',
+      height: Math.random() * 2 + 'px',
+      top: Math.random() * 100 + '%',
+      left: Math.random() * 100 + '%',
+    }));
+    setParticles(generatedParticles);
+  }, []);
 
   // Ref para a seção de animação do convite (Scroll Pinning)
   const invitationSectionRef = useRef<HTMLElement>(null);
@@ -214,15 +233,15 @@ export default function LandingPage() {
         
         {/* Subtle Particle Effect */}
         <div className="absolute inset-0 z-0 pointer-events-none overflow-hidden">
-          {Array.from({ length: 40 }).map((_, i) => (
+          {particles.map((p, i) => (
             <div 
               key={i} 
               className="absolute bg-white rounded-full opacity-20"
               style={{
-                width: Math.random() * 2 + 'px',
-                height: Math.random() * 2 + 'px',
-                top: Math.random() * 100 + '%',
-                left: Math.random() * 100 + '%',
+                width: p.width,
+                height: p.height,
+                top: p.top,
+                left: p.left,
                 filter: 'blur(1px)'
               }}
             ></div>
