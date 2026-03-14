@@ -50,6 +50,10 @@ export default function LandingPage() {
   // Transição de fundo do preto para o branco
   const sectionBg = useTransform(scrollYProgress, [0.75, 0.95], ["#000000", "#FFFFFF"]);
 
+  const handleScrollToInvitation = () => {
+    invitationSectionRef.current?.scrollIntoView({ behavior: 'smooth' });
+  };
+
   return (
     <div className="flex flex-col min-h-screen text-off-white selection:bg-aged-gold selection:text-forest-green overflow-x-hidden bg-forest-green">
       
@@ -71,7 +75,7 @@ export default function LandingPage() {
 
         <div className="relative z-10 w-full flex flex-col items-center justify-center max-w-5xl mx-auto text-center pt-20">
           {logoImg && (
-            <div className="relative w-20 h-20 md:w-32 md:h-32 mb-8 animate-fade-in-up">
+            <div className="relative w-24 h-24 md:w-40 md:h-40 mb-8 animate-fade-in-up">
               <Image
                 src={logoImg.imageUrl}
                 alt="Montalcino Society Logo"
@@ -93,13 +97,23 @@ export default function LandingPage() {
             </p>
             
             <div className="animate-fade-in-up animate-delay-3">
-              <Button 
-                onClick={() => invitationSectionRef.current?.scrollIntoView({ behavior: 'smooth' })}
-                size="lg" 
-                className="sharp-button gold-glow bg-aged-gold text-forest-green hover:bg-[#b89a5e] transition-all duration-500 h-16 md:h-20 px-10 md:px-16 text-xs md:text-sm font-bold uppercase tracking-[4px] border border-aged-gold/20"
-              >
-                [ SOLICITAR MEU CONVITE ]
-              </Button>
+              <div className="relative inline-flex items-center group">
+                <div className="absolute -left-10 md:-left-14 z-10 w-20 h-20 md:w-28 md:h-28 transition-transform duration-500 group-hover:scale-110 drop-shadow-2xl pointer-events-none">
+                  <Image
+                    src="https://files.catbox.moe/594962.png"
+                    alt="Selo de Cera"
+                    fill
+                    className="object-contain"
+                  />
+                </div>
+                <Button 
+                  onClick={handleScrollToInvitation}
+                  size="lg" 
+                  className="relative h-18 md:h-22 pl-14 md:pl-18 pr-12 md:pr-16 bg-aged-gold hover:bg-[#b89a5e] text-forest-green sharp-button font-playfair italic text-xl md:text-2xl transition-all duration-500 shadow-[0_20px_40px_rgba(0,0,0,0.3)] border border-aged-gold/20"
+                >
+                  Solicitar meu Convite
+                </Button>
+              </div>
             </div>
           </div>
         </div>
@@ -128,7 +142,7 @@ export default function LandingPage() {
           {/* Envelope com Zoom */}
           <motion.div 
             style={{ scale, opacity, filter: blur }}
-            className="relative w-full max-w-3xl z-10 origin-center flex items-center justify-center overflow-visible translate-y-[20vh] md:translate-y-[25vh] px-8"
+            className="relative w-full max-w-3xl z-10 origin-center flex items-center justify-center overflow-visible translate-y-[25vh] px-8"
           >
             {invitationImg && (
               <Image
@@ -169,7 +183,7 @@ export default function LandingPage() {
 
           <div className="flex items-center justify-center gap-1 md:gap-2 mb-12 md:mb-20">
             <span className="text-aged-gold text-xl md:text-3xl font-bold self-start mt-4 md:mt-8 tracking-tighter">R$</span>
-            <span className="text-6xl sm:text-8xl md:text-[11rem] font-black tracking-tighter leading-none uppercase text-aged-gold">INDEFINIDO</span>
+            <span className="text-5xl sm:text-7xl md:text-[10rem] font-black tracking-tighter leading-none uppercase text-aged-gold">INDEFINIDO</span>
           </div>
 
           <div className="relative inline-flex items-center group">
@@ -336,7 +350,7 @@ export default function LandingPage() {
             <div className="absolute inset-0 bg-gradient-to-br from-aged-gold/30 via-transparent to-aged-gold/30"></div>
             
             <div className="relative bg-[#050505] rounded-[23px] md:rounded-[31px] p-8 md:p-20 flex flex-col items-center text-center">
-              <h4 className="font-headline text-xl md:text-5xl font-black text-white mb-8 md:mb-10 tracking-tight leading-tight uppercase">
+              <h4 className="font-headline text-xl md:text-4xl md:text-5xl font-black text-white mb-8 md:mb-10 tracking-tight leading-tight uppercase">
                 VOCÊ CHEGOU ATÉ AQUI. <br />
                 <span className="text-aged-gold">AGORA TEM DUAS ESCOLHAS.</span>
               </h4>
