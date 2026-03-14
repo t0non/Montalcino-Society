@@ -55,7 +55,7 @@ export default function LandingPage() {
     invitationSectionRef.current?.scrollIntoView({ behavior: 'smooth' });
   };
 
-  const fatButtonClasses = "group relative h-18 md:h-22 pl-14 md:pl-20 pr-12 md:pr-14 sharp-button font-playfair italic font-semibold tracking-[2px] text-lg md:text-2xl transition-all duration-500 shadow-[0_20px_40px_rgba(0,0,0,0.3)] w-fit mx-auto overflow-visible";
+  const fatButtonClasses = "group relative h-18 md:h-22 pl-14 md:pl-20 pr-12 md:pr-14 sharp-button font-playfair italic font-semibold tracking-[2px] text-lg md:text-2xl transition-all duration-500 shadow-[0_20px_40px_rgba(0,0,0,0.3)] w-fit mx-auto overflow-visible uppercase";
   const sealClasses = "absolute -left-8 md:-left-12 z-10 w-20 h-20 md:w-28 md:h-28 transition-transform duration-500 group-hover:scale-110 drop-shadow-2xl pointer-events-none top-1/2 -translate-y-1/2";
 
   const FatButton = ({ children, className, onClick }: { children: React.ReactNode, className?: string, onClick?: () => void }) => (
@@ -81,7 +81,7 @@ export default function LandingPage() {
     <div className="flex flex-col min-h-screen text-off-white selection:bg-aged-gold selection:text-forest-green overflow-x-hidden bg-forest-green">
       
       {/* Hero Section */}
-      <section className="relative min-h-[110vh] flex flex-col items-center justify-between py-24 md:py-32 px-6 overflow-hidden">
+      <section className="relative min-h-screen flex flex-col items-center pt-12 md:pt-20 px-6 overflow-hidden">
         {/* Luxury Glow Hero */}
         <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-[600px] h-[600px] bg-aged-gold/10 blur-[120px] rounded-full pointer-events-none z-0"></div>
         
@@ -99,9 +99,9 @@ export default function LandingPage() {
           <div className="absolute inset-0 bg-gradient-to-b from-forest-green via-transparent to-forest-green"></div>
         </div>
 
-        <div className="relative z-10 w-full flex flex-col items-center justify-center max-w-5xl mx-auto text-center flex-1">
+        <div className="relative z-10 w-full flex flex-col items-center max-w-5xl mx-auto text-center">
           {logoImg && (
-            <div className="relative w-24 h-24 md:w-40 md:h-40 mb-10 md:mb-16 animate-fade-in-up">
+            <div className="relative w-20 h-20 md:w-32 md:h-32 mb-8 md:mb-12 animate-fade-in-up">
               <Image
                 src={logoImg.imageUrl}
                 alt="Montalcino Society Logo"
@@ -113,16 +113,16 @@ export default function LandingPage() {
           )}
 
           <div className="flex flex-col items-center max-w-4xl">
-            <h1 className="animate-fade-in-up animate-delay-1 font-headline text-3xl sm:text-5xl md:text-[5.5rem] font-light mb-8 md:mb-10 leading-[1.1] tracking-tight text-off-white px-4">
+            <h1 className="animate-fade-in-up animate-delay-1 font-headline text-3xl sm:text-5xl md:text-[5.5rem] font-light mb-6 md:mb-8 leading-[1.1] tracking-tight text-off-white px-4">
               Não use apenas um perfume. <br />
               <span className="italic font-normal">Deixe uma marca.</span>
             </h1>
             
-            <p className="animate-fade-in-up animate-delay-2 text-[9px] md:text-[11px] text-off-white/50 uppercase tracking-[4px] md:tracking-[8px] mb-12 md:mb-14 max-w-2xl px-4 font-medium">
+            <p className="animate-fade-in-up animate-delay-2 text-[9px] md:text-[11px] text-off-white/50 uppercase tracking-[4px] md:tracking-[8px] mb-10 md:mb-12 max-w-2xl px-4 font-medium">
               CURADORIA EXCLUSIVA DE ALTA PERFUMARIA MUNDIAL
             </p>
             
-            <div className="animate-fade-in-up animate-delay-3 pb-8">
+            <div className="animate-fade-in-up animate-delay-3">
               <FatButton 
                 onClick={handleScrollToInvitation}
                 className="bg-aged-gold hover:bg-[#b89a5e] text-forest-green"
