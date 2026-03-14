@@ -17,16 +17,17 @@ export default function LandingPage() {
   // Ref para a seção de animação do convite (Scroll Pinning)
   const invitationSectionRef = useRef<HTMLElement>(null);
   
-  // Captura o progresso do scroll na seção (reduzi a altura para 300vh para evitar o "buraco")
+  // Captura o progresso do scroll na seção
   const { scrollYProgress } = useScroll({
     target: invitationSectionRef,
     offset: ["start start", "end end"]
   });
 
   // Transformações para o Envelope (Zoom scrubbing)
-  const scale = useTransform(scrollYProgress, [0, 0.8], [1, 12]);
-  const opacity = useTransform(scrollYProgress, [0.7, 0.9], [1, 0]);
-  const blur = useTransform(scrollYProgress, [0.7, 0.9], ["blur(0px)", "blur(20px)"]);
+  // Aumentamos a escala e garantimos que o container não corte a imagem
+  const scale = useTransform(scrollYProgress, [0, 0.85], [1, 15]);
+  const opacity = useTransform(scrollYProgress, [0.75, 0.95], [1, 0]);
+  const blur = useTransform(scrollYProgress, [0.8, 1], ["blur(0px)", "blur(40px)"]);
 
   return (
     <div className="flex flex-col min-h-screen text-off-white selection:bg-aged-gold selection:text-forest-green overflow-x-hidden bg-forest-green">
@@ -84,32 +85,32 @@ export default function LandingPage() {
       </section>
 
       {/* Seção 02 - Convite Aristocrata com Scroll Pinning & Zoom Scrubbing */}
-      {/* Reduzi a altura para 300vh para tornar a transição mais rápida */}
       <section 
         ref={invitationSectionRef}
-        className="relative h-[300vh] bg-black"
+        className="relative h-[300vh] bg-black z-30"
       >
-        <div className="sticky top-0 h-screen w-full flex flex-col items-center justify-center overflow-hidden">
+        <div className="sticky top-0 h-screen w-full flex flex-col items-center justify-center overflow-visible">
           
-          <div className="text-center z-20 pointer-events-none mb-12">
-            <h2 className="font-headline text-lg md:text-xl font-light text-[#F5F5F0] uppercase tracking-[10px] mb-4">
+          <div className="text-center z-20 pointer-events-none mb-16">
+            <h2 className="font-headline text-base md:text-lg font-light text-[#F5F5F0] uppercase tracking-[12px] mb-4">
               CONVITE: SEJA UM ARISTOCRATA
             </h2>
-            <p className="text-[10px] md:text-xs text-[#F5F5F0]/60 font-light tracking-[5px] uppercase">
+            <p className="text-[9px] md:text-[10px] text-[#F5F5F0]/50 font-light tracking-[6px] uppercase">
               Um convite exclusivo para membros exclusivos
             </p>
           </div>
 
           <motion.div 
             style={{ scale, opacity, filter: blur }}
-            className="relative w-full max-w-2xl aspect-[1.4/1] z-10 origin-center flex items-center justify-center"
+            className="relative w-full max-w-3xl z-10 origin-center flex items-center justify-center overflow-visible"
           >
             {invitationImg && (
               <Image
                 src={invitationImg.imageUrl}
                 alt="Convite Aristocrata Montalcino"
-                fill
-                className="object-contain"
+                width={1200}
+                height={857}
+                className="w-auto h-auto max-h-[70vh] object-contain drop-shadow-[0_20px_50px_rgba(0,0,0,0.5)]"
                 priority
                 data-ai-hint="luxury invitation"
               />
@@ -119,7 +120,7 @@ export default function LandingPage() {
       </section>
 
       {/* Seção de Oferta - Aristocrata Club Style */}
-      <section className="relative bg-off-white py-24 md:py-32 px-6 flex flex-col items-center justify-center text-center overflow-hidden border-t border-black/5">
+      <section className="relative bg-[#F5F5F0] py-24 md:py-32 px-6 flex flex-col items-center justify-center text-center overflow-hidden border-t border-black/5 z-40">
         <div className="max-w-4xl w-full flex flex-col items-center">
           {logoImg && (
             <div className="relative w-32 h-16 mb-8 opacity-40 grayscale">
@@ -146,7 +147,7 @@ export default function LandingPage() {
           </div>
 
           <div className="relative inline-flex items-center group">
-            <div className="absolute -left-12 z-10 w-24 h-24 transition-transform duration-500 group-hover:scale-110 drop-shadow-xl">
+            <div className="absolute -left-12 z-10 w-24 h-24 transition-transform duration-500 group-hover:scale-110 drop-shadow-xl pointer-events-none">
                <Image
                 src="https://files.catbox.moe/594962.png"
                 alt="Selo de Cera"
