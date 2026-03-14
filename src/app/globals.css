@@ -1,24 +1,23 @@
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 @layer base {
   :root {
-    --background: 137 16% 20%;
+    --background: 129 19% 29%;
     --foreground: 60 17% 95%;
-    --card: 137 16% 15%;
+    --card: 129 19% 24%;
     --card-foreground: 60 17% 95%;
-    --popover: 137 16% 18%;
+    --popover: 129 19% 27%;
     --popover-foreground: 60 17% 95%;
     --primary: 42 45% 59%;
-    --primary-foreground: 137 16% 15%;
-    --secondary: 137 16% 25%;
+    --primary-foreground: 129 19% 24%;
+    --secondary: 129 19% 34%;
     --secondary-foreground: 60 17% 95%;
-    --muted: 137 16% 25%;
+    --muted: 129 19% 34%;
     --muted-foreground: 60 17% 70%;
     --accent: 42 45% 59%;
-    --accent-foreground: 137 16% 15%;
+    --accent-foreground: 129 19% 24%;
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 60 17% 98%;
     --border: 42 45% 59% / 0.2;
@@ -40,7 +39,7 @@
 .luxury-blur-header {
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-  background-color: rgba(42, 58, 47, 0.85);
+  background-color: rgba(61, 89, 65, 0.85);
 }
 
 .animate-delay-1 { animation-delay: 0.2s; }

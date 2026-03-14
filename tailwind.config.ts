@@ -1,4 +1,3 @@
-
 import type {Config} from 'tailwindcss';
 
 export default {
@@ -66,7 +65,7 @@ export default {
           border: 'hsl(var(--sidebar-border))',
           ring: 'hsl(var(--sidebar-ring))',
         },
-        'forest-green': '#2A3A2F',
+        'forest-green': '#3d5941',
         'aged-gold': '#C5A869',
         'off-white': '#F5F5F0',
       },
