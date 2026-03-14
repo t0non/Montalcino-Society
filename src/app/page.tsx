@@ -14,22 +14,22 @@ export default function LandingPage() {
   const collectionImg = PlaceHolderImages.find(img => img.id === 'perfume-collection');
   const invitationImg = PlaceHolderImages.find(img => img.id === 'invitation-envelope');
 
-  // Ref para a seção de animação do convite
+  // Ref para a seção de animação do convite (Scroll Pinning)
   const invitationSectionRef = useRef<HTMLElement>(null);
   
-  // Captura o progresso do scroll especificamente nesta seção (600vh de altura para um scroll longo e suave)
+  // Captura o progresso do scroll na seção (600vh de altura para um scroll longo e controlado)
   const { scrollYProgress } = useScroll({
     target: invitationSectionRef,
     offset: ["start start", "end end"]
   });
 
-  // Transformações baseadas no scroll
-  // Apenas o convite (envelope) aumenta de tamanho (de 1x para 8x)
-  const scale = useTransform(scrollYProgress, [0, 0.8], [1, 8]);
+  // Transformações para o Envelope (Zoom)
+  // O zoom começa em 1x e vai até 10x para um efeito imersivo de "entrar" no envelope
+  const scale = useTransform(scrollYProgress, [0, 0.85], [1, 10]);
   
-  // Opacidade e Blur para a transição suave para a próxima seção no final do scroll
-  const opacity = useTransform(scrollYProgress, [0.7, 0.9], [1, 0]);
-  const blur = useTransform(scrollYProgress, [0.75, 0.9], ["blur(0px)", "blur(20px)"]);
+  // Opacidade e Blur para a transição suave para a próxima seção
+  const opacity = useTransform(scrollYProgress, [0.7, 0.95], [1, 0]);
+  const blur = useTransform(scrollYProgress, [0.8, 0.95], ["blur(0px)", "blur(20px)"]);
 
   return (
     <div className="flex flex-col min-h-screen text-off-white selection:bg-aged-gold selection:text-forest-green overflow-x-hidden bg-forest-green">
@@ -86,43 +86,39 @@ export default function LandingPage() {
         </div>
       </section>
 
-      {/* Seção 02 - Convite Aristocrata com Zoom Imersivo (Tela Travada) */}
+      {/* Seção 02 - Convite Aristocrata com Scroll Pinning & Zoom */}
       <section 
         ref={invitationSectionRef}
         className="relative h-[600vh] bg-black"
       >
-        <div className="sticky top-0 h-screen w-full flex flex-col items-center justify-start overflow-visible pt-80 px-6">
+        {/* Sticky container para travar o ecrã enquanto o scroll acontece */}
+        <div className="sticky top-0 h-screen w-full flex flex-col items-center justify-center overflow-hidden px-6">
           
-          <motion.div 
-            style={{ opacity, filter: blur }}
-            className="relative flex flex-col items-center w-full max-w-4xl z-10 origin-center"
-          >
-            {/* Texto Estático: Não aumenta de tamanho, mantendo a legibilidade aristocrática */}
-            <div className="text-center mb-16 pointer-events-none">
-              <h2 className="font-headline text-base md:text-xl font-light text-white uppercase tracking-[12px] mb-4">
-                CONVITE: SEJA UM ARISTOCRATA
-              </h2>
-              <p className="text-[9px] md:text-[11px] text-white/40 font-light tracking-[4px] uppercase">
-                Um convite exclusivo para membros exclusivos
-              </p>
-            </div>
+          {/* Headline e Subheadline: Mantêm-se estáticas em escala */}
+          <div className="text-center mb-16 z-20 pointer-events-none">
+            <h2 className="font-headline text-base md:text-xl font-light text-white uppercase tracking-[12px] mb-4">
+              CONVITE: SEJA UM ARISTOCRATA
+            </h2>
+            <p className="text-[9px] md:text-[11px] text-white/40 font-light tracking-[4px] uppercase">
+              Um convite exclusivo para membros exclusivos
+            </p>
+          </div>
 
-            {/* Imagem do Convite: Único elemento que escala (Zoom) */}
-            <motion.div 
-              style={{ scale }}
-              className="relative w-full max-w-2xl aspect-[1.4/1] origin-center"
-            >
-              {invitationImg && (
-                <Image
-                  src={invitationImg.imageUrl}
-                  alt="Convite Aristocrata Montalcino"
-                  fill
-                  className="object-contain"
-                  priority
-                  data-ai-hint="luxury invitation"
-                />
-              )}
-            </motion.div>
+          {/* Envelope: O único elemento que sofre a escala (Zoom Scrubbing) */}
+          <motion.div 
+            style={{ scale, opacity, filter: blur }}
+            className="relative w-full max-w-2xl aspect-[1.4/1] z-10 origin-center"
+          >
+            {invitationImg && (
+              <Image
+                src={invitationImg.imageUrl}
+                alt="Convite Aristocrata Montalcino"
+                fill
+                className="object-contain"
+                priority
+                data-ai-hint="luxury invitation"
+              />
+            )}
           </motion.div>
         </div>
       </section>
