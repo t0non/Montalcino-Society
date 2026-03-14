@@ -18,17 +18,18 @@ export default function LandingPage() {
   // Refs para animação de scroll
   const invitationSectionRef = useRef<HTMLElement>(null);
   
-  // Lógica de scroll para o convite - Aumentamos o range para o zoom ser mais longo
+  // Lógica de scroll para o convite
   const { scrollYProgress } = useScroll({
     target: invitationSectionRef,
-    offset: ["start end", "end start"]
+    offset: ["start start", "end end"]
   });
 
-  // Transformações mais dramáticas para o efeito de "zoom"
-  const scale = useTransform(scrollYProgress, [0.1, 0.6], [0.7, 3.5]);
-  const opacity = useTransform(scrollYProgress, [0.5, 0.75], [1, 0]);
-  const blur = useTransform(scrollYProgress, [0.5, 0.75], ["blur(0px)", "blur(20px)"]);
-  const textOpacity = useTransform(scrollYProgress, [0, 0.2, 0.4], [0, 1, 0]);
+  // Transformações para o efeito de "zoom imersivo"
+  // Começa em 1 (tamanho original) e vai até 6 (zoom total)
+  const scale = useTransform(scrollYProgress, [0, 0.6], [1, 6]);
+  const opacity = useTransform(scrollYProgress, [0.4, 0.8], [1, 0]);
+  const blur = useTransform(scrollYProgress, [0.4, 0.8], ["blur(0px)", "blur(40px)"]);
+  const textOpacity = useTransform(scrollYProgress, [0, 0.2, 0.4], [1, 1, 0]);
 
   return (
     <div className="flex flex-col min-h-screen text-off-white selection:bg-aged-gold selection:text-forest-green overflow-x-hidden">
@@ -41,7 +42,7 @@ export default function LandingPage() {
               src={heroImg.imageUrl}
               alt={heroImg.description}
               fill
-              className="object-cover scale-110"
+              className="object-cover"
               priority
               data-ai-hint="luxury perfume"
             />
@@ -49,9 +50,9 @@ export default function LandingPage() {
           <div className="absolute inset-0 bg-gradient-to-b from-forest-green via-transparent to-forest-green"></div>
         </div>
 
-        <div className="relative z-10 max-w-5xl w-full text-center flex flex-col items-center justify-center">
+        <div className="relative z-10 w-full flex flex-col items-center justify-center max-w-5xl mx-auto text-center">
           {logoImg && (
-            <div className="relative w-40 h-40 mb-8 animate-fade-in-up">
+            <div className="relative w-32 h-32 mb-8 animate-fade-in-up">
               <Image
                 src={logoImg.imageUrl}
                 alt="Montalcino Society Logo"
@@ -63,16 +64,16 @@ export default function LandingPage() {
           )}
 
           <div className="flex flex-col items-center max-w-4xl">
-            <h1 className="animate-fade-in-up animate-delay-1 font-headline text-4xl md:text-7xl font-light mb-8 leading-[1.1] tracking-tight text-off-white">
+            <h1 className="animate-fade-in-up animate-delay-1 font-headline text-4xl md:text-7xl font-light mb-6 leading-[1.1] tracking-tight text-off-white">
               Não use apenas um perfume. <br />
               <span className="italic font-normal">Deixe uma marca.</span>
             </h1>
             
-            <p className="animate-fade-in-up animate-delay-2 text-off-white/70 max-w-2xl text-lg md:text-xl font-light mb-12 leading-relaxed">
+            <p className="animate-fade-in-up animate-delay-2 text-off-white/70 max-w-2xl text-lg md:text-xl font-light mb-10 leading-relaxed">
               A Montalcino Society é o primeiro clube de alta perfumaria que entrega 3 fragrâncias exclusivas mensalmente na sua porta.
             </p>
 
-            <div className="animate-fade-in-up animate-delay-3 flex flex-col items-center gap-4">
+            <div className="animate-fade-in-up animate-delay-3">
               <Button size="lg" className="sharp-button gold-glow bg-aged-gold text-forest-green hover:bg-[#b89a5e] transition-all duration-300 h-16 px-14 text-sm font-bold uppercase tracking-[2px]">
                 [ SOLICITAR MEU CONVITE ]
               </Button>
@@ -81,29 +82,28 @@ export default function LandingPage() {
         </div>
       </section>
 
-      {/* Seção 02 - Convite Aristocrata com Zoom Imersivo */}
+      {/* Seção 02 - Convite Aristocrata com Zoom Progressivo */}
       <section 
         ref={invitationSectionRef}
-        className="relative h-[250vh] bg-black flex flex-col items-center"
+        className="relative h-[300vh] bg-black"
       >
         <div className="sticky top-0 h-screen w-full flex flex-col items-center justify-center px-6 overflow-hidden">
           
-          {/* Texto que aparece antes do zoom total */}
           <motion.div 
             style={{ opacity: textOpacity }}
             className="absolute top-20 md:top-32 max-w-4xl w-full flex flex-col items-center text-center z-20 pointer-events-none"
           >
-            <h2 className="font-headline text-2xl md:text-4xl font-light text-white/90 uppercase tracking-[6px] mb-4">
+            <h2 className="font-headline text-2xl md:text-4xl font-light text-white/90 uppercase tracking-[8px] mb-4">
               CONVITE: SEJA UM ARISTOCRATA
             </h2>
-            <p className="text-[10px] md:text-xs text-white/40 font-light uppercase tracking-[3px]">
-              Um convite exclusivo para membros selecionados
+            <p className="text-[10px] md:text-xs text-white/40 font-light uppercase tracking-[4px]">
+              Reservado exclusivamente para membros selecionados
             </p>
           </motion.div>
           
           <motion.div 
             style={{ scale, opacity, filter: blur }}
-            className="relative w-full max-w-4xl aspect-[1.4/1] z-10"
+            className="relative w-full max-w-3xl aspect-[1.4/1] z-10"
           >
             {invitationImg && (
               <Image
@@ -220,3 +220,4 @@ export default function LandingPage() {
     </div>
   );
 }
+
