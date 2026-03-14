@@ -5,7 +5,7 @@ import React, { useRef, useState, useEffect } from 'react';
 import Image from 'next/image';
 import { Button } from '@/components/ui/button';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
-import { Star, ShieldCheck, Truck, Crown, Gem, AlertCircle } from 'lucide-react';
+import { Crown, Gem } from 'lucide-react';
 import { motion, useScroll, useTransform } from 'framer-motion';
 
 interface Particle {
@@ -71,7 +71,7 @@ export default function LandingPage() {
 
         <div className="relative z-10 w-full flex flex-col items-center justify-center max-w-5xl mx-auto text-center pt-20">
           {logoImg && (
-            <div className="relative w-12 h-12 md:w-16 md:h-16 mb-4 animate-fade-in-up">
+            <div className="relative w-20 h-20 md:w-32 md:h-32 mb-8 animate-fade-in-up">
               <Image
                 src={logoImg.imageUrl}
                 alt="Montalcino Society Logo"
@@ -83,12 +83,12 @@ export default function LandingPage() {
           )}
 
           <div className="flex flex-col items-center max-w-4xl">
-            <h1 className="animate-fade-in-up animate-delay-1 font-headline text-3xl sm:text-4xl md:text-7xl font-light mb-6 leading-tight tracking-tight text-off-white px-4">
+            <h1 className="animate-fade-in-up animate-delay-1 font-headline text-4xl sm:text-5xl md:text-[5.5rem] font-light mb-8 leading-[1.1] tracking-tight text-off-white px-4">
               Não use apenas um perfume. <br />
               <span className="italic font-normal">Deixe uma marca.</span>
             </h1>
             
-            <p className="animate-fade-in-up animate-delay-2 text-[8px] md:text-xs text-off-white/60 uppercase tracking-[3px] md:tracking-[4px] mb-10 max-w-2xl px-4">
+            <p className="animate-fade-in-up animate-delay-2 text-[10px] md:text-[11px] text-off-white/50 uppercase tracking-[4px] md:tracking-[6px] mb-12 max-w-2xl px-4 font-medium">
               CURADORIA EXCLUSIVA DE ALTA PERFUMARIA MUNDIAL
             </p>
             
@@ -96,7 +96,7 @@ export default function LandingPage() {
               <Button 
                 onClick={() => invitationSectionRef.current?.scrollIntoView({ behavior: 'smooth' })}
                 size="lg" 
-                className="sharp-button gold-glow bg-aged-gold text-forest-green hover:bg-[#b89a5e] transition-all duration-300 h-14 md:h-16 px-10 md:px-14 text-xs md:text-sm font-bold uppercase tracking-[2px]"
+                className="sharp-button gold-glow bg-aged-gold text-forest-green hover:bg-[#b89a5e] transition-all duration-500 h-16 md:h-20 px-10 md:px-16 text-xs md:text-sm font-bold uppercase tracking-[4px] border border-aged-gold/20"
               >
                 [ SOLICITAR MEU CONVITE ]
               </Button>
@@ -128,7 +128,7 @@ export default function LandingPage() {
           {/* Envelope com Zoom */}
           <motion.div 
             style={{ scale, opacity, filter: blur }}
-            className="relative w-full max-w-3xl z-10 origin-center flex items-center justify-center overflow-visible translate-y-[10vh] md:translate-y-[15vh] px-8"
+            className="relative w-full max-w-3xl z-10 origin-center flex items-center justify-center overflow-visible translate-y-[20vh] md:translate-y-[25vh] px-8"
           >
             {invitationImg && (
               <Image
@@ -149,7 +149,7 @@ export default function LandingPage() {
       <section className="relative bg-white py-24 md:py-48 px-6 flex flex-col items-center justify-center text-center overflow-hidden z-40">
         <div className="max-w-4xl w-full flex flex-col items-center">
           {logoImg && (
-            <div className="relative w-24 h-12 md:w-32 md:h-16 mb-8 md:mb-12">
+            <div className="relative w-32 h-16 md:w-48 md:h-24 mb-12">
               <Image
                 src={logoImg.imageUrl}
                 alt="Montalcino Logo"
@@ -159,17 +159,17 @@ export default function LandingPage() {
             </div>
           )}
 
-          <h2 className="font-headline text-aged-gold text-xl md:text-4xl font-light tracking-[4px] md:tracking-[6px] uppercase mb-6 leading-tight max-w-3xl">
+          <h2 className="font-headline text-aged-gold text-2xl md:text-4xl font-light tracking-[4px] md:tracking-[6px] uppercase mb-8 leading-tight max-w-3xl">
             A MAIOR SOCIEDADE DE ALTA PERFUMARIA DO BRASIL
           </h2>
 
-          <p className="text-[9px] md:text-xs text-aged-gold/60 uppercase tracking-[2px] md:tracking-[3px] mb-6 italic max-w-lg">
+          <p className="text-[10px] md:text-xs text-aged-gold/60 uppercase tracking-[3px] md:tracking-[4px] mb-8 italic max-w-lg font-medium">
             "Alguns terão essa assinatura na pele. A maioria só vai imaginar."
           </p>
 
-          <div className="flex items-center justify-center gap-1 md:gap-2 mb-10 md:mb-14">
-            <span className="text-aged-gold text-lg md:text-2xl font-bold self-start mt-3 md:mt-6 tracking-tighter">R$</span>
-            <span className="text-5xl sm:text-7xl md:text-[10rem] font-black tracking-tighter leading-none uppercase text-aged-gold">INDEFINIDO</span>
+          <div className="flex items-center justify-center gap-1 md:gap-2 mb-12 md:mb-20">
+            <span className="text-aged-gold text-xl md:text-3xl font-bold self-start mt-4 md:mt-8 tracking-tighter">R$</span>
+            <span className="text-6xl sm:text-8xl md:text-[11rem] font-black tracking-tighter leading-none uppercase text-aged-gold">INDEFINIDO</span>
           </div>
 
           <div className="relative inline-flex items-center group">
@@ -182,13 +182,13 @@ export default function LandingPage() {
               />
             </div>
             <Button 
-              className="relative h-16 md:h-20 pl-12 md:pl-16 pr-10 md:pr-14 bg-forest-green hover:bg-[#2a3a2f] text-off-white sharp-button font-playfair italic text-lg md:text-2xl tracking-[1px] transition-all duration-300 shadow-[0_20px_40px_rgba(0,0,0,0.15)]"
+              className="relative h-18 md:h-22 pl-14 md:pl-18 pr-12 md:pr-16 bg-forest-green hover:bg-[#2a3a2f] text-off-white sharp-button font-playfair italic text-xl md:text-2xl tracking-[1px] transition-all duration-300 shadow-[0_20px_40px_rgba(0,0,0,0.15)]"
             >
               Aceitar Convite
             </Button>
           </div>
 
-          <p className="mt-8 md:mt-12 font-headline text-aged-gold text-[8px] md:text-xs tracking-[5px] md:tracking-[8px] uppercase font-light opacity-50">
+          <p className="mt-12 md:mt-16 font-headline text-aged-gold text-[10px] md:text-xs tracking-[6px] md:tracking-[10px] uppercase font-light opacity-50">
             ACESSO VITALÍCIO AO ACERVO
           </p>
         </div>
@@ -375,7 +375,7 @@ export default function LandingPage() {
       <footer className="py-16 md:py-24 px-6 border-t border-white/5 bg-forest-green flex flex-col items-center z-40">
         <div className="max-w-6xl w-full flex flex-col items-center gap-8 md:gap-12">
           {logoImg && (
-            <div className="relative w-20 h-20 md:w-28 md:h-28">
+            <div className="relative w-24 h-24 md:w-32 md:h-32">
               <Image
                 src={logoImg.imageUrl}
                 alt="Montalcino Society Logo"
