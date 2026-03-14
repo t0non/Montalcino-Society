@@ -17,19 +17,20 @@ export default function LandingPage() {
   // Ref para a seção de animação do convite (Scroll Pinning)
   const invitationSectionRef = useRef<HTMLElement>(null);
   
-  // Captura o progresso do scroll na seção
+  // Captura o progresso do scroll na seção (Pinning de 250vh para evitar vácuo)
   const { scrollYProgress } = useScroll({
     target: invitationSectionRef,
     offset: ["start start", "end end"]
   });
 
   // Transformações para o Envelope (Zoom scrubbing)
-  const scale = useTransform(scrollYProgress, [0, 0.85], [1, 20]);
-  const opacity = useTransform(scrollYProgress, [0.75, 0.95], [1, 0]);
-  const blur = useTransform(scrollYProgress, [0.8, 1], ["blur(0px)", "blur(20px)"]);
+  // O envelope cresce e preenche a tela, sumindo suavemente no final
+  const scale = useTransform(scrollYProgress, [0, 0.9], [1, 15]);
+  const opacity = useTransform(scrollYProgress, [0.8, 0.98], [1, 0]);
+  const blur = useTransform(scrollYProgress, [0.85, 1], ["blur(0px)", "blur(20px)"]);
   
-  // Transição de fundo do preto para o branco (White & Gold Style)
-  const sectionBg = useTransform(scrollYProgress, [0.85, 1], ["#000000", "#FFFFFF"]);
+  // Transição de fundo do preto para o branco (Seamless Transition)
+  const sectionBg = useTransform(scrollYProgress, [0.8, 1], ["#000000", "#FFFFFF"]);
 
   return (
     <div className="flex flex-col min-h-screen text-off-white selection:bg-aged-gold selection:text-forest-green overflow-x-hidden bg-forest-green">
@@ -89,27 +90,27 @@ export default function LandingPage() {
       {/* Seção 02 - Convite Aristocrata com Scroll Pinning & Zoom Scrubbing */}
       <section 
         ref={invitationSectionRef}
-        className="relative h-[300vh] z-30"
+        className="relative h-[250vh] z-30"
       >
         <motion.div 
           style={{ backgroundColor: sectionBg }}
           className="sticky top-0 h-screen w-full flex flex-col items-center justify-center overflow-hidden"
         >
           
-          {/* Headline Estática */}
-          <div className="text-center z-20 pointer-events-none mb-16 absolute top-1/4">
+          {/* Headline Estática (Camada Superior) */}
+          <div className="text-center z-20 pointer-events-none absolute top-[20%]">
             <h2 className="font-headline text-base md:text-lg font-light text-[#F5F5F0] uppercase tracking-[12px] mb-4">
               CONVITE: SEJA UM ARISTOCRATA
             </h2>
             <p className="text-[9px] md:text-[10px] text-[#F5F5F0]/50 font-light tracking-[6px] uppercase">
-              Um convite exclusivo para membros exclusivos
+              Um convite reservado para poucos
             </p>
           </div>
 
-          {/* Envelope com Zoom (Scrubbing) */}
+          {/* Envelope com Zoom (Camada de Fundo) */}
           <motion.div 
             style={{ scale, opacity, filter: blur }}
-            className="relative w-full max-w-3xl z-10 origin-center flex items-center justify-center overflow-visible"
+            className="relative w-full max-w-3xl z-10 origin-center flex items-center justify-center"
           >
             {invitationImg && (
               <Image
@@ -117,7 +118,7 @@ export default function LandingPage() {
                 alt="Convite Aristocrata Montalcino"
                 width={1200}
                 height={857}
-                className="w-auto h-auto max-h-[70vh] object-contain drop-shadow-[0_20px_50px_rgba(0,0,0,0.5)]"
+                className="w-auto h-auto max-h-[60vh] object-contain drop-shadow-[0_40px_80px_rgba(0,0,0,0.6)]"
                 priority
                 data-ai-hint="luxury invitation"
               />
@@ -126,11 +127,11 @@ export default function LandingPage() {
         </motion.div>
       </section>
 
-      {/* Seção 03 - Oferta - Estilo White & Gold */}
-      <section className="relative bg-white py-24 md:py-32 px-6 flex flex-col items-center justify-center text-center overflow-hidden z-40 border-t border-aged-gold/10">
+      {/* Seção 03 - Oferta - Estilo White & Gold (O ponto alto da página) */}
+      <section className="relative bg-white py-32 md:py-48 px-6 flex flex-col items-center justify-center text-center overflow-hidden z-40">
         <div className="max-w-4xl w-full flex flex-col items-center">
           {logoImg && (
-            <div className="relative w-32 h-16 mb-8">
+            <div className="relative w-32 h-16 mb-12">
               <Image
                 src={logoImg.imageUrl}
                 alt="Montalcino Logo"
@@ -140,22 +141,22 @@ export default function LandingPage() {
             </div>
           )}
 
-          <h2 className="font-headline text-aged-gold text-xl md:text-3xl font-light tracking-[4px] uppercase mb-4 leading-tight max-w-2xl">
+          <h2 className="font-headline text-aged-gold text-2xl md:text-4xl font-light tracking-[6px] uppercase mb-6 leading-tight max-w-3xl">
             A MAIOR SOCIEDADE DE ALTA PERFUMARIA DO BRASIL
           </h2>
 
-          <p className="text-[10px] md:text-xs text-aged-gold/70 uppercase tracking-[2px] mb-4 italic">
-            Alguns terão essa assinatura na pele. A maioria só vai imaginar.
+          <p className="text-[11px] md:text-xs text-aged-gold/60 uppercase tracking-[3px] mb-6 italic max-w-lg">
+            "Alguns terão essa assinatura na pele. A maioria só vai imaginar."
           </p>
 
-          <div className="flex items-center gap-2 mb-10">
-            <span className="text-aged-gold text-xl font-bold self-start mt-4 tracking-tighter">R$</span>
-            <span className="text-aged-gold text-6xl md:text-9xl font-black tracking-tighter">INDEFINIDO</span>
+          <div className="flex items-center gap-2 mb-14">
+            <span className="text-aged-gold text-2xl font-bold self-start mt-6 tracking-tighter">R$</span>
+            <span className="text-aged-gold text-7xl md:text-[10rem] font-black tracking-tighter leading-none">INDEFINIDO</span>
           </div>
 
           <div className="relative inline-flex items-center group">
-            {/* Selo de Cera Oficial */}
-            <div className="absolute -left-12 z-10 w-24 h-24 transition-transform duration-500 group-hover:scale-110 drop-shadow-xl pointer-events-none">
+            {/* Selo de Cera Oficial (Destaque tátil) */}
+            <div className="absolute -left-14 z-10 w-28 h-28 transition-transform duration-500 group-hover:scale-110 drop-shadow-2xl pointer-events-none">
                <Image
                 src="https://files.catbox.moe/594962.png"
                 alt="Selo de Cera"
@@ -164,20 +165,20 @@ export default function LandingPage() {
               />
             </div>
             <Button 
-              className="relative h-16 pl-14 pr-12 bg-forest-green hover:bg-[#2a3a2f] text-off-white sharp-button font-playfair italic text-xl tracking-[1px] transition-all duration-300 shadow-2xl"
+              className="relative h-20 pl-16 pr-14 bg-forest-green hover:bg-[#2a3a2f] text-off-white sharp-button font-playfair italic text-2xl tracking-[1px] transition-all duration-300 shadow-[0_20px_40px_rgba(0,0,0,0.15)]"
             >
               Aceitar Convite
             </Button>
           </div>
 
-          <p className="mt-8 font-headline text-aged-gold text-xs md:text-sm tracking-[6px] uppercase font-light opacity-60">
+          <p className="mt-12 font-headline text-aged-gold text-[10px] md:text-xs tracking-[8px] uppercase font-light opacity-50">
             ACESSO VITALÍCIO AO ACERVO
           </p>
         </div>
       </section>
 
       {/* O Problema */}
-      <section className="relative z-20 py-28 md:py-40 px-6 bg-off-white text-forest-green flex items-center justify-center border-t border-forest-green/10">
+      <section className="relative z-20 py-28 md:py-40 px-6 bg-off-white text-forest-green flex items-center justify-center border-t border-forest-green/5">
         <div className="max-w-4xl w-full text-center">
           <h2 className="font-headline text-3xl md:text-6xl font-light mb-10 tracking-tight leading-tight">
             Pare de comprar perfumes às cegas.
