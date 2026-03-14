@@ -81,7 +81,7 @@ export default function LandingPage() {
     <div className="flex flex-col min-h-screen text-off-white selection:bg-aged-gold selection:text-forest-green overflow-x-hidden bg-forest-green">
       
       {/* Hero Section */}
-      <section className="relative min-h-screen flex flex-col items-center pt-4 md:pt-8 px-6 overflow-hidden">
+      <section className="relative h-screen flex flex-col items-center justify-start pt-12 md:pt-20 px-6 overflow-hidden">
         {/* Luxury Glow Hero */}
         <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-[600px] h-[600px] bg-aged-gold/15 blur-[120px] rounded-full pointer-events-none z-0"></div>
         
@@ -101,7 +101,7 @@ export default function LandingPage() {
 
         <div className="relative z-10 w-full flex flex-col items-center max-w-5xl mx-auto text-center">
           {logoImg && (
-            <div className="relative w-20 h-20 md:w-32 md:h-32 mb-4 md:mb-6 animate-fade-in-up">
+            <div className="relative w-24 h-24 md:w-36 md:h-36 mb-6 md:mb-10 animate-fade-in-up">
               <Image
                 src={logoImg.imageUrl}
                 alt="Montalcino Society Logo"
@@ -113,12 +113,12 @@ export default function LandingPage() {
           )}
 
           <div className="flex flex-col items-center max-w-4xl">
-            <h1 className="animate-fade-in-up animate-delay-1 font-headline text-3xl sm:text-5xl md:text-[5.5rem] font-light mb-4 md:mb-6 leading-[1.1] tracking-tight text-off-white px-4">
+            <h1 className="animate-fade-in-up animate-delay-1 font-headline text-3xl sm:text-5xl md:text-[5.5rem] font-light mb-6 md:mb-10 leading-[1.1] tracking-tight text-off-white px-4">
               Não use apenas um perfume. <br />
               <span className="italic font-normal">Deixe uma marca.</span>
             </h1>
             
-            <p className="animate-fade-in-up animate-delay-2 text-[9px] md:text-[11px] text-off-white/50 uppercase tracking-[4px] md:tracking-[8px] mb-6 md:mb-8 max-w-2xl px-4 font-medium">
+            <p className="animate-fade-in-up animate-delay-2 text-[10px] md:text-[12px] text-off-white/50 uppercase tracking-[6px] md:tracking-[10px] mb-8 md:mb-12 max-w-2xl px-4 font-medium">
               CURADORIA EXCLUSIVA DE ALTA PERFUMARIA MUNDIAL
             </p>
             
@@ -144,7 +144,7 @@ export default function LandingPage() {
           className="sticky top-0 h-screen w-full flex flex-col items-center justify-center overflow-hidden"
         >
           {/* Subtle invitation glow */}
-          <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(197,168,105,0.08)_0%,transparent_70%)] pointer-events-none"></div>
+          <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(197,168,105,0.12)_0%,transparent_70%)] pointer-events-none"></div>
 
           <div className="text-center z-20 pointer-events-none absolute top-[10%] md:top-[15%] px-6 w-full">
             <h2 className="font-headline text-xs md:text-lg font-light text-[#F5F5F0] uppercase tracking-[6px] md:tracking-[12px] mb-3">
@@ -175,9 +175,9 @@ export default function LandingPage() {
       </section>
 
       {/* Seção 03 - Oferta - Estilo White & Gold */}
-      <section className="relative bg-white py-20 md:py-48 px-6 flex flex-col items-center justify-center text-center overflow-hidden z-40">
+      <section className="relative bg-white py-24 md:py-48 px-6 flex flex-col items-center justify-center text-center overflow-hidden z-40">
         {/* Luxury Glow White Section */}
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-aged-gold/10 blur-[140px] rounded-full pointer-events-none z-0"></div>
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-aged-gold/15 blur-[140px] rounded-full pointer-events-none z-0"></div>
 
         <div className="max-w-4xl w-full flex flex-col items-center relative z-10">
           {logoImg && (
@@ -195,20 +195,20 @@ export default function LandingPage() {
             A MAIOR SOCIEDADE DE ALTA PERFUMARIA DO BRASIL
           </h2>
 
-          <p className="text-[9px] md:text-xs text-aged-gold/60 uppercase tracking-[2px] md:tracking-[4px] mb-8 italic max-w-lg font-medium">
+          <p className="text-[10px] md:text-sm text-aged-gold/60 uppercase tracking-[2px] md:tracking-[4px] mb-8 italic max-w-lg font-medium">
             "Alguns terão essa assinatura na pele. A maioria só vai imaginar."
           </p>
 
           <div className="flex items-center justify-center gap-1 md:gap-2 mb-12 md:mb-20">
             <span className="text-aged-gold text-lg md:text-3xl font-bold self-start mt-4 md:mt-8 tracking-tighter">R$</span>
-            <span className="text-4xl sm:text-7xl md:text-[10rem] font-black tracking-tighter leading-none uppercase text-aged-gold drop-shadow-[0_10px_30px_rgba(197,168,105,0.2)]">INDEFINIDO</span>
+            <span className="text-5xl sm:text-7xl md:text-[10rem] font-black tracking-tighter leading-none uppercase text-aged-gold drop-shadow-[0_10px_30px_rgba(197,168,105,0.2)]">INDEFINIDO</span>
           </div>
 
           <FatButton className="bg-forest-green hover:bg-[#2a3a2f] text-off-white">
             Aceitar Convite
           </FatButton>
 
-          <p className="mt-10 md:mt-16 font-headline text-aged-gold text-[9px] md:text-xs tracking-[5px] md:tracking-[10px] uppercase font-light opacity-50">
+          <p className="mt-12 md:mt-16 font-headline text-aged-gold text-[10px] md:text-sm tracking-[6px] md:tracking-[10px] uppercase font-light opacity-50">
             ACESSO VITALÍCIO AO ACERVO
           </p>
         </div>
@@ -216,24 +216,27 @@ export default function LandingPage() {
 
       {/* Seção 04 - Card de Benefícios */}
       <section className="bg-white py-12 md:py-24 px-6 flex items-center justify-center relative z-40">
+        {/* Subtle glow for benefits card */}
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-aged-gold/5 blur-[100px] rounded-full pointer-events-none z-0"></div>
+        
         <div className="max-w-3xl w-full">
-          <div className="bg-white rounded-[32px] md:rounded-[40px] p-8 md:p-16 shadow-[0_0_60px_rgba(197,168,105,0.15)] border border-aged-gold/5 flex flex-col gap-8 md:gap-10 relative overflow-hidden">
+          <div className="bg-white rounded-[32px] md:rounded-[40px] p-8 md:p-16 shadow-[0_0_60px_rgba(197,168,105,0.15)] border border-aged-gold/10 flex flex-col gap-8 md:gap-10 relative overflow-hidden">
             <div className="absolute top-0 left-0 w-full h-full bg-gradient-to-br from-aged-gold/8 via-transparent to-aged-gold/8 pointer-events-none"></div>
             
             <div className="relative z-10 flex flex-col md:flex-row gap-4 md:gap-8 items-start">
               <div className="mt-1 flex-shrink-0">
-                <Crown className="w-5 h-5 md:w-6 md:h-6 text-aged-gold" />
+                <Crown className="w-6 h-6 md:w-8 md:h-8 text-aged-gold" />
               </div>
-              <p className="text-forest-green text-sm md:text-lg font-medium leading-relaxed text-left">
+              <p className="text-forest-green text-sm md:text-xl font-medium leading-relaxed text-left">
                 Acesso vitalício imediato à maior curadoria de decants do país, com envios exclusivos e suporte direto da nossa equipe de perfumistas.
               </p>
             </div>
 
             <div className="relative z-10 flex flex-col md:flex-row gap-4 md:gap-8 items-start">
               <div className="mt-1 flex-shrink-0">
-                <Gem className="w-5 h-5 md:w-6 md:h-6 text-aged-gold" />
+                <Gem className="w-6 h-6 md:w-8 md:h-8 text-aged-gold" />
               </div>
-              <p className="text-forest-green text-sm md:text-lg font-medium leading-relaxed text-left">
+              <p className="text-forest-green text-sm md:text-xl font-medium leading-relaxed text-left">
                 Enquanto a maioria consome o óbvio em prateleiras de shopping, aqui você domina fragrâncias raras, escalando seu repertório olfativo com clareza e autoridade real.
               </p>
             </div>
@@ -242,9 +245,9 @@ export default function LandingPage() {
       </section>
 
       {/* Seção 05 - Ruptura com a Perfumaria Comercial */}
-      <section className="relative bg-black py-20 md:py-40 px-6 overflow-hidden flex flex-col items-center justify-center text-center z-40">
+      <section className="relative bg-black py-24 md:py-40 px-6 overflow-hidden flex flex-col items-center justify-center text-center z-40">
         {/* Deep luxury glow for black section */}
-        <div className="absolute bottom-0 left-0 w-[500px] h-[500px] bg-aged-gold/8 blur-[120px] rounded-full pointer-events-none z-0"></div>
+        <div className="absolute bottom-0 left-0 w-[500px] h-[500px] bg-aged-gold/12 blur-[120px] rounded-full pointer-events-none z-0"></div>
         
         <div className="absolute inset-0 z-0 pointer-events-none opacity-20"
           style={{
@@ -271,7 +274,7 @@ export default function LandingPage() {
 
         <div className="relative z-10 max-w-5xl w-full flex flex-col items-center">
           <h2 className="font-headline text-white text-xl md:text-5xl font-bold tracking-tight mb-8 md:mb-12 max-w-4xl leading-tight px-4 uppercase tracking-[4px]">
-            A Montalcino nasceu para romper com o óbvio que virou a perfumaria comercial.
+            A <span className="font-playfair normal-case">Montalcino</span> nasceu para romper com o óbvio que virou a perfumaria comercial.
           </h2>
 
           <div className="flex flex-col gap-6 md:gap-8 text-white/70 text-sm md:text-xl font-light leading-relaxed max-w-3xl px-4">
@@ -292,9 +295,9 @@ export default function LandingPage() {
       </section>
 
       {/* Seção 06 - Requisição de Entrada */}
-      <section className="relative bg-black py-20 md:py-40 px-6 overflow-hidden flex flex-col items-center justify-center text-center z-40">
+      <section className="relative bg-black py-24 md:py-40 px-6 overflow-hidden flex flex-col items-center justify-center text-center z-40">
         {/* Glow behind title */}
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-aged-gold/10 blur-[100px] rounded-full pointer-events-none z-0"></div>
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-aged-gold/15 blur-[120px] rounded-full pointer-events-none z-0"></div>
 
         <div className="absolute inset-0 opacity-[0.02] md:opacity-[0.03] select-none pointer-events-none flex flex-wrap gap-8 md:gap-16 justify-center items-center rotate-[-12deg] scale-150">
           {Array.from({ length: 24 }).map((_, i) => (
@@ -322,20 +325,23 @@ export default function LandingPage() {
       </section>
 
       {/* Seção 07 - Garantia e Decisão Final */}
-      <section className="bg-black py-20 md:py-32 px-6 flex flex-col items-center justify-center overflow-hidden z-40">
+      <section className="bg-black py-24 md:py-32 px-6 flex flex-col items-center justify-center overflow-hidden z-40">
+        {/* Background glow for the whole section */}
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full h-full bg-[radial-gradient(circle_at_center,rgba(197,168,105,0.05)_0%,transparent_70%)] pointer-events-none"></div>
+
         <div className="max-w-4xl w-full flex flex-col items-center">
           
           <div className="flex flex-col md:flex-row items-center gap-10 md:gap-16 mb-20 md:mb-32 w-full justify-center">
-            <div className="relative w-40 h-40 md:w-56 md:h-56 flex items-center justify-center">
-              {/* Glow behind guarantee seal */}
-              <div className="absolute inset-0 bg-aged-gold/15 blur-[60px] rounded-full pointer-events-none"></div>
+            <div className="relative w-48 h-48 md:w-64 md:h-64 flex items-center justify-center">
+              {/* Luxury glow behind the guarantee seal */}
+              <div className="absolute inset-0 bg-aged-gold/20 blur-[80px] rounded-full pointer-events-none"></div>
               {guaranteeImg && (
                 <div className="relative z-10 w-full h-full flex items-center justify-center">
                   <Image
                     src={guaranteeImg.imageUrl}
                     alt={guaranteeImg.description}
                     fill
-                    className="object-contain"
+                    className="object-contain drop-shadow-[0_10px_30px_rgba(197,168,105,0.4)]"
                   />
                 </div>
               )}
@@ -357,7 +363,7 @@ export default function LandingPage() {
             
             <div className="relative bg-[#050505] rounded-[23px] md:rounded-[31px] p-8 md:p-20 flex flex-col items-center text-center overflow-hidden">
               {/* Internal glow for final card */}
-              <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full h-full bg-[radial-gradient(circle_at_center,rgba(197,168,105,0.12)_0%,transparent_70%)] pointer-events-none"></div>
+              <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full h-full bg-[radial-gradient(circle_at_center,rgba(197,168,105,0.15)_0%,transparent_70%)] pointer-events-none"></div>
 
               <h4 className="font-headline text-xl md:text-4xl md:text-5xl font-black text-white mb-8 md:mb-10 tracking-tight leading-tight uppercase px-2">
                 VOCÊ CHEGOU ATÉ AQUI. <br />
@@ -384,10 +390,12 @@ export default function LandingPage() {
 
       {/* Footer */}
       <footer className="py-12 md:py-24 px-6 border-t border-white/5 bg-forest-green flex flex-col items-center z-40 relative">
+        {/* Footer Glow */}
+        <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[400px] h-[200px] bg-aged-gold/5 blur-[100px] rounded-full pointer-events-none"></div>
         <div className="absolute inset-0 bg-black/20 pointer-events-none"></div>
         <div className="max-w-6xl w-full flex flex-col items-center gap-8 md:gap-12 relative z-10">
           {logoImg && (
-            <div className="relative w-20 h-20 md:w-32 md:h-32">
+            <div className="relative w-24 h-24 md:w-36 md:h-36">
               <Image
                 src={logoImg.imageUrl}
                 alt="Montalcino Society Logo"
@@ -397,13 +405,13 @@ export default function LandingPage() {
             </div>
           )}
           
-          <nav className="flex flex-wrap justify-center items-center gap-6 md:gap-10 text-[8px] md:text-[10px] uppercase tracking-[2px] md:tracking-[3px] text-off-white/40 font-bold">
+          <nav className="flex flex-wrap justify-center items-center gap-6 md:gap-10 text-[10px] md:text-[12px] uppercase tracking-[3px] md:tracking-[4px] text-off-white/40 font-bold">
             <a href="#" className="hover:text-aged-gold transition-colors">Privacidade</a>
             <a href="#" className="hover:text-aged-gold transition-colors">Termos</a>
             <a href="#" className="hover:text-aged-gold transition-colors">Contato</a>
           </nav>
 
-          <p className="text-[7px] md:text-[9px] uppercase tracking-[1px] md:tracking-[2px] text-off-white/20 text-center">
+          <p className="text-[8px] md:text-[10px] uppercase tracking-[2px] md:tracking-[3px] text-off-white/20 text-center">
             © 2024 MONTALCINO SOCIETY. TODOS OS DIREITOS RESERVADOS.
           </p>
         </div>
