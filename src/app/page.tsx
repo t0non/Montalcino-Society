@@ -195,7 +195,7 @@ export default function LandingPage() {
       </section>
 
       {/* Seção 04 - Card de Benefícios (Estilo Referência Anexa) */}
-      <section className="bg-white py-20 px-6 flex items-center justify-center">
+      <section className="bg-white py-20 px-6 flex items-center justify-center relative z-40">
         <div className="max-w-3xl w-full">
           <div className="bg-white rounded-[40px] p-8 md:p-16 shadow-[0_0_80px_rgba(197,168,105,0.12)] border border-aged-gold/5 flex flex-col gap-10 relative overflow-hidden">
             <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full h-full bg-gradient-to-br from-aged-gold/5 via-transparent to-aged-gold/5 pointer-events-none"></div>
@@ -222,7 +222,7 @@ export default function LandingPage() {
       </section>
 
       {/* Seção 05 - Ruptura com a Perfumaria Comercial (Estilo Referência Anexa) */}
-      <section className="relative bg-black py-40 px-6 overflow-hidden flex flex-col items-center justify-center text-center">
+      <section className="relative bg-black py-40 px-6 overflow-hidden flex flex-col items-center justify-center text-center z-40">
         {/* Grid Background Effect */}
         <div className="absolute inset-0 z-0 pointer-events-none opacity-20"
           style={{
@@ -271,7 +271,7 @@ export default function LandingPage() {
       </section>
 
       {/* Seção 06 - Requisição de Entrada (Estilo Imagem Anexa) */}
-      <section className="relative bg-black py-40 px-6 overflow-hidden flex flex-col items-center justify-center text-center">
+      <section className="relative bg-black py-40 px-6 overflow-hidden flex flex-col items-center justify-center text-center z-40">
         {/* Watermark Background */}
         <div className="absolute inset-0 opacity-[0.03] select-none pointer-events-none flex flex-wrap gap-16 justify-center items-center rotate-[-12deg] scale-150">
           {Array.from({ length: 24 }).map((_, i) => (
@@ -312,7 +312,7 @@ export default function LandingPage() {
       </section>
 
       {/* Seção 07 - Garantia e Decisão Final (Estilo Referência Anexa) */}
-      <section className="bg-black py-32 px-6 flex flex-col items-center justify-center overflow-hidden">
+      <section className="bg-black py-32 px-6 flex flex-col items-center justify-center overflow-hidden z-40">
         <div className="max-w-4xl w-full flex flex-col items-center">
           
           {/* Bloco de Garantia */}
@@ -383,7 +383,7 @@ export default function LandingPage() {
       </section>
 
       {/* Footer */}
-      <footer className="py-24 px-6 border-t border-white/5 bg-forest-green flex flex-col items-center">
+      <footer className="py-24 px-6 border-t border-white/5 bg-forest-green flex flex-col items-center z-40">
         <div className="max-w-6xl w-full flex flex-col items-center gap-12">
           {logoImg && (
             <div className="relative w-28 h-28">
