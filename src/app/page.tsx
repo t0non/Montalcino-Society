@@ -16,26 +16,10 @@ export default function LandingPage() {
   return (
     <div className="flex flex-col min-h-screen text-off-white selection:bg-aged-gold selection:text-forest-green overflow-x-hidden">
       
-      {/* 1. Header (Estático e Centralizado) */}
-      <header className="relative w-full py-10 px-6 flex items-center justify-center bg-forest-green">
-        <div className="flex flex-col items-center">
-          {logoImg && (
-            <div className="relative w-40 h-40 md:w-48 md:h-48 transition-all duration-500">
-              <Image
-                src={logoImg.imageUrl}
-                alt="Montalcino Society Logo"
-                fill
-                className="object-contain"
-                priority
-              />
-            </div>
-          )}
-        </div>
-      </header>
-
-      {/* 2. Hero Section */}
-      <section className="relative min-h-[70vh] flex flex-col items-center justify-center pb-24 px-6 overflow-hidden bg-forest-green">
-        <div className="absolute inset-0 z-0 opacity-20 pointer-events-none">
+      {/* Hero Section - Englobando a logo para centralização perfeita */}
+      <section className="relative min-h-screen flex flex-col items-center justify-center px-6 overflow-hidden bg-forest-green">
+        {/* Background Image com Overlay */}
+        <div className="absolute inset-0 z-0 opacity-25 pointer-events-none">
           {heroImg && (
             <Image
               src={heroImg.imageUrl}
@@ -49,26 +33,44 @@ export default function LandingPage() {
           <div className="absolute inset-0 bg-gradient-to-b from-forest-green via-transparent to-forest-green"></div>
         </div>
 
-        <div className="relative z-10 max-w-5xl w-full text-center flex flex-col items-center">
-          <h1 className="animate-fade-in-up animate-delay-1 font-headline text-5xl md:text-8xl font-light mb-10 leading-[1.05] tracking-tight text-off-white">
-            Não use apenas um perfume. <br />
-            <span className="italic font-normal">Deixe uma marca.</span>
-          </h1>
-          <p className="animate-fade-in-up animate-delay-2 text-off-white/70 max-w-2xl text-lg md:text-xl font-light mb-14 leading-relaxed">
-            A Montalcino Society é o primeiro clube de alta perfumaria que entrega 3 fragrâncias exclusivas mensalmente na sua porta. O seu novo passaporte para a sofisticação.
-          </p>
-          <div className="animate-fade-in-up animate-delay-3 flex flex-col items-center gap-6">
-            <Button size="lg" className="sharp-button gold-glow bg-aged-gold text-forest-green hover:bg-[#b89a5e] transition-all duration-300 h-16 px-14 text-sm font-bold uppercase tracking-[2px]">
-              [ SOLICITAR MEU CONVITE ]
-            </Button>
-            <span className="text-[10px] uppercase tracking-wider text-off-white/40 italic">
-              * Vagas limitadas para novos membros este mês.
-            </span>
+        {/* Conteúdo Centralizado */}
+        <div className="relative z-10 max-w-5xl w-full text-center flex flex-col items-center gap-12 md:gap-16">
+          {/* Logo Centralizada no Hero */}
+          {logoImg && (
+            <div className="relative w-32 h-32 md:w-40 md:h-40 animate-fade-in-up">
+              <Image
+                src={logoImg.imageUrl}
+                alt="Montalcino Society Logo"
+                fill
+                className="object-contain"
+                priority
+              />
+            </div>
+          )}
+
+          <div className="flex flex-col items-center">
+            <h1 className="animate-fade-in-up animate-delay-1 font-headline text-5xl md:text-8xl font-light mb-10 leading-[1.1] tracking-tight text-off-white">
+              Não use apenas um perfume. <br />
+              <span className="italic font-normal">Deixe uma marca.</span>
+            </h1>
+            
+            <p className="animate-fade-in-up animate-delay-2 text-off-white/70 max-w-2xl text-lg md:text-xl font-light mb-14 leading-relaxed">
+              A Montalcino Society é o primeiro clube de alta perfumaria que entrega 3 fragrâncias exclusivas mensalmente na sua porta. O seu novo passaporte para a sofisticação.
+            </p>
+
+            <div className="animate-fade-in-up animate-delay-3 flex flex-col items-center gap-6">
+              <Button size="lg" className="sharp-button gold-glow bg-aged-gold text-forest-green hover:bg-[#b89a5e] transition-all duration-300 h-16 px-14 text-sm font-bold uppercase tracking-[2px]">
+                [ SOLICITAR MEU CONVITE ]
+              </Button>
+              <span className="text-[10px] uppercase tracking-wider text-off-white/40 italic">
+                * Vagas limitadas para novos membros este mês.
+              </span>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* 3. O Problema (Contraste) */}
+      {/* O Problema */}
       <section className="py-28 md:py-40 px-6 bg-off-white text-forest-green flex items-center justify-center">
         <div className="max-w-4xl w-full text-center">
           <h2 className="font-headline text-3xl md:text-6xl font-light mb-10 tracking-tight leading-tight">
@@ -81,7 +83,7 @@ export default function LandingPage() {
         </div>
       </section>
 
-      {/* 4. Fragrâncias em Destaque */}
+      {/* Fragrâncias em Destaque */}
       <section className="py-24 md:py-32 px-6 bg-[#354d38]">
         <div className="max-w-6xl mx-auto">
           <div className="flex flex-col md:flex-row items-end justify-between mb-20 gap-8">
@@ -127,7 +129,7 @@ export default function LandingPage() {
         </div>
       </section>
 
-      {/* 5. Benefícios */}
+      {/* Benefícios */}
       <section className="py-20 px-6 bg-off-white text-forest-green">
         <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-16">
           <div className="flex flex-col items-center text-center">
@@ -148,7 +150,7 @@ export default function LandingPage() {
         </div>
       </section>
 
-      {/* 6. Como Funciona */}
+      {/* Como Funciona */}
       <section className="py-32 px-6 bg-forest-green">
         <div className="max-w-6xl mx-auto">
           <div className="text-center mb-20">
@@ -196,7 +198,7 @@ export default function LandingPage() {
         </div>
       </section>
 
-      {/* 7. Footer */}
+      {/* Footer */}
       <footer className="py-24 px-6 border-t border-white/5 bg-forest-green flex flex-col items-center">
         <div className="max-w-6xl w-full flex flex-col items-center gap-12">
           {logoImg && (
