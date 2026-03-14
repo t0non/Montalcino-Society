@@ -50,7 +50,7 @@ export default function LandingPage() {
   // Transição de fundo: Começa no Verde Floresta do Hero, vai para Preto e termina em Branco
   const sectionBg = useTransform(
     scrollYProgress, 
-    [0, 0.15, 0.8, 0.95], 
+    [0, 0.2, 0.8, 0.95], 
     ["#3d5941", "#000000", "#000000", "#FFFFFF"]
   );
 
@@ -62,7 +62,7 @@ export default function LandingPage() {
     <div className="flex flex-col min-h-screen text-off-white selection:bg-aged-gold selection:text-forest-green overflow-x-hidden bg-forest-green">
       
       {/* Hero Section */}
-      <section className="relative min-h-screen flex flex-col items-center justify-center px-6 overflow-hidden">
+      <section className="relative min-h-screen flex flex-col items-center justify-between py-16 md:py-24 px-6 overflow-hidden">
         <div className="absolute inset-0 z-0 opacity-25 pointer-events-none">
           {heroImg && (
             <Image
@@ -77,9 +77,9 @@ export default function LandingPage() {
           <div className="absolute inset-0 bg-gradient-to-b from-forest-green via-transparent to-forest-green"></div>
         </div>
 
-        <div className="relative z-10 w-full flex flex-col items-center justify-center max-w-5xl mx-auto text-center pt-20">
+        <div className="relative z-10 w-full flex flex-col items-center justify-center max-w-5xl mx-auto text-center">
           {logoImg && (
-            <div className="relative w-32 h-32 md:w-56 md:h-56 mb-8 animate-fade-in-up">
+            <div className="relative w-40 h-40 md:w-64 md:h-64 mb-12 animate-fade-in-up">
               <Image
                 src={logoImg.imageUrl}
                 alt="Montalcino Society Logo"
@@ -91,16 +91,16 @@ export default function LandingPage() {
           )}
 
           <div className="flex flex-col items-center max-w-4xl">
-            <h1 className="animate-fade-in-up animate-delay-1 font-headline text-4xl sm:text-5xl md:text-[5.5rem] font-light mb-8 leading-[1.1] tracking-tight text-off-white px-4">
+            <h1 className="animate-fade-in-up animate-delay-1 font-headline text-4xl sm:text-5xl md:text-[5.5rem] font-light mb-10 leading-[1.1] tracking-tight text-off-white px-4">
               Não use apenas um perfume. <br />
               <span className="italic font-normal">Deixe uma marca.</span>
             </h1>
             
-            <p className="animate-fade-in-up animate-delay-2 text-[10px] md:text-[11px] text-off-white/50 uppercase tracking-[4px] md:tracking-[6px] mb-12 max-w-2xl px-4 font-medium">
+            <p className="animate-fade-in-up animate-delay-2 text-[10px] md:text-[11px] text-off-white/50 uppercase tracking-[4px] md:tracking-[8px] mb-14 max-w-2xl px-4 font-medium">
               CURADORIA EXCLUSIVA DE ALTA PERFUMARIA MUNDIAL
             </p>
             
-            <div className="animate-fade-in-up animate-delay-3">
+            <div className="animate-fade-in-up animate-delay-3 pb-8">
               <div className="relative inline-flex items-center group">
                 <div className="absolute -left-10 md:-left-14 z-10 w-20 h-20 md:w-28 md:h-28 transition-transform duration-500 group-hover:scale-110 drop-shadow-2xl pointer-events-none">
                   <Image
