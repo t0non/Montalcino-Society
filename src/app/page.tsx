@@ -16,7 +16,7 @@ export default function LandingPage() {
   return (
     <div className="flex flex-col min-h-screen text-off-white selection:bg-aged-gold selection:text-forest-green overflow-x-hidden">
       
-      {/* Hero Section - Englobando a logo para centralização perfeita */}
+      {/* Hero Section - Centralização Absoluta */}
       <section className="relative min-h-screen flex flex-col items-center justify-center px-6 overflow-hidden bg-forest-green">
         {/* Background Image com Overlay */}
         <div className="absolute inset-0 z-0 opacity-25 pointer-events-none">
@@ -33,11 +33,12 @@ export default function LandingPage() {
           <div className="absolute inset-0 bg-gradient-to-b from-forest-green via-transparent to-forest-green"></div>
         </div>
 
-        {/* Conteúdo Centralizado */}
-        <div className="relative z-10 max-w-5xl w-full text-center flex flex-col items-center gap-12 md:gap-16">
-          {/* Logo Centralizada no Hero */}
+        {/* Bloco de Conteúdo Único e Centralizado */}
+        <div className="relative z-10 max-w-5xl w-full text-center flex flex-col items-center justify-center">
+          
+          {/* Logo Centralizada */}
           {logoImg && (
-            <div className="relative w-32 h-32 md:w-40 md:h-40 animate-fade-in-up">
+            <div className="relative w-32 h-32 md:w-40 md:h-40 mb-10 animate-fade-in-up">
               <Image
                 src={logoImg.imageUrl}
                 alt="Montalcino Society Logo"
@@ -48,17 +49,20 @@ export default function LandingPage() {
             </div>
           )}
 
-          <div className="flex flex-col items-center">
-            <h1 className="animate-fade-in-up animate-delay-1 font-headline text-5xl md:text-8xl font-light mb-10 leading-[1.1] tracking-tight text-off-white">
+          <div className="flex flex-col items-center max-w-4xl">
+            {/* Headline */}
+            <h1 className="animate-fade-in-up animate-delay-1 font-headline text-4xl md:text-7xl font-light mb-8 leading-[1.1] tracking-tight text-off-white">
               Não use apenas um perfume. <br />
               <span className="italic font-normal">Deixe uma marca.</span>
             </h1>
             
-            <p className="animate-fade-in-up animate-delay-2 text-off-white/70 max-w-2xl text-lg md:text-xl font-light mb-14 leading-relaxed">
+            {/* Sub-headline */}
+            <p className="animate-fade-in-up animate-delay-2 text-off-white/70 max-w-2xl text-lg md:text-xl font-light mb-12 leading-relaxed">
               A Montalcino Society é o primeiro clube de alta perfumaria que entrega 3 fragrâncias exclusivas mensalmente na sua porta. O seu novo passaporte para a sofisticação.
             </p>
 
-            <div className="animate-fade-in-up animate-delay-3 flex flex-col items-center gap-6">
+            {/* CTA Button */}
+            <div className="animate-fade-in-up animate-delay-3 flex flex-col items-center gap-4">
               <Button size="lg" className="sharp-button gold-glow bg-aged-gold text-forest-green hover:bg-[#b89a5e] transition-all duration-300 h-16 px-14 text-sm font-bold uppercase tracking-[2px]">
                 [ SOLICITAR MEU CONVITE ]
               </Button>
