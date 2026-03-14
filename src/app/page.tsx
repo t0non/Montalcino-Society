@@ -17,7 +17,7 @@ export default function LandingPage() {
   // Ref para a seção de animação do convite (Scroll Pinning)
   const invitationSectionRef = useRef<HTMLElement>(null);
   
-  // Captura o progresso do scroll na seção
+  // Captura o progresso do scroll na seção (reduzi a altura para 300vh para evitar o "buraco")
   const { scrollYProgress } = useScroll({
     target: invitationSectionRef,
     offset: ["start start", "end end"]
@@ -84,9 +84,10 @@ export default function LandingPage() {
       </section>
 
       {/* Seção 02 - Convite Aristocrata com Scroll Pinning & Zoom Scrubbing */}
+      {/* Reduzi a altura para 300vh para tornar a transição mais rápida */}
       <section 
         ref={invitationSectionRef}
-        className="relative h-[500vh] bg-black"
+        className="relative h-[300vh] bg-black"
       >
         <div className="sticky top-0 h-screen w-full flex flex-col items-center justify-center overflow-hidden">
           
@@ -118,7 +119,7 @@ export default function LandingPage() {
       </section>
 
       {/* Seção de Oferta - Aristocrata Club Style */}
-      <section className="relative bg-off-white py-24 md:py-32 px-6 flex flex-col items-center justify-center text-center overflow-hidden">
+      <section className="relative bg-off-white py-24 md:py-32 px-6 flex flex-col items-center justify-center text-center overflow-hidden border-t border-black/5">
         <div className="max-w-4xl w-full flex flex-col items-center">
           {logoImg && (
             <div className="relative w-32 h-16 mb-8 opacity-40 grayscale">
@@ -145,7 +146,7 @@ export default function LandingPage() {
           </div>
 
           <div className="relative inline-flex items-center group">
-            <div className="absolute -left-10 z-10 w-20 h-20 transition-transform duration-500 group-hover:scale-110">
+            <div className="absolute -left-12 z-10 w-24 h-24 transition-transform duration-500 group-hover:scale-110 drop-shadow-xl">
                <Image
                 src="https://files.catbox.moe/594962.png"
                 alt="Selo de Cera"
@@ -154,7 +155,7 @@ export default function LandingPage() {
               />
             </div>
             <Button 
-              className="relative h-14 pl-12 pr-12 bg-[#8C4F29] hover:bg-[#6d3e20] text-off-white sharp-button font-bold text-sm tracking-[2px] uppercase transition-all duration-300 shadow-xl"
+              className="relative h-16 pl-14 pr-12 bg-[#8C4F29] hover:bg-[#6d3e20] text-off-white sharp-button font-bold text-sm tracking-[2px] uppercase transition-all duration-300 shadow-2xl"
             >
               Aceitar Convite
             </Button>
