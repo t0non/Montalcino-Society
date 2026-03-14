@@ -1,3 +1,4 @@
+
 {
   "placeholderImages": [
     {
@@ -23,6 +24,12 @@
       "description": "Montalcino Society Official Bee Logo",
       "imageUrl": "https://files.catbox.moe/kwzqqf.png",
       "imageHint": "gold bee logo"
+    },
+    {
+      "id": "invitation-envelope",
+      "description": "Luxury aristocrat invitation envelope with red wax seal",
+      "imageUrl": "https://files.catbox.moe/fodsuw.png",
+      "imageHint": "luxury invitation"
     }
   ]
 }

@@ -12,6 +12,7 @@ export default function LandingPage() {
   const heroImg = PlaceHolderImages.find(img => img.id === 'hero-perfume');
   const logoImg = PlaceHolderImages.find(img => img.id === 'logo-montalcino');
   const collectionImg = PlaceHolderImages.find(img => img.id === 'perfume-collection');
+  const invitationImg = PlaceHolderImages.find(img => img.id === 'invitation-envelope');
 
   return (
     <div className="flex flex-col min-h-screen text-off-white selection:bg-aged-gold selection:text-forest-green overflow-x-hidden">
@@ -36,9 +37,9 @@ export default function LandingPage() {
         {/* Bloco de Conteúdo Único e Centralizado */}
         <div className="relative z-10 max-w-5xl w-full text-center flex flex-col items-center justify-center">
           
-          {/* Logo Centralizada e Ajustada */}
+          {/* Logo Centralizada e Ajustada - Mais discreta e elegante */}
           {logoImg && (
-            <div className="relative w-32 h-32 md:w-36 md:h-36 mb-8 animate-fade-in-up">
+            <div className="relative w-36 h-36 md:w-44 md:h-44 mb-8 animate-fade-in-up">
               <Image
                 src={logoImg.imageUrl}
                 alt="Montalcino Society Logo"
@@ -58,7 +59,7 @@ export default function LandingPage() {
             
             {/* Sub-headline */}
             <p className="animate-fade-in-up animate-delay-2 text-off-white/70 max-w-2xl text-lg md:text-xl font-light mb-12 leading-relaxed">
-              A Montalcino Society é o primeiro clube de alta perfumaria que entrega 3 fragrâncias exclusivas mensalmente na sua porta. O seu novo passaporte para a sofisticação.
+              A Montalcino Society é o primeiro clube de alta perfumaria que entrega 3 fragrâncias exclusivas mensalmente na sua porta.
             </p>
 
             {/* CTA Button */}
@@ -70,6 +71,30 @@ export default function LandingPage() {
                 * Vagas limitadas para novos membros este mês.
               </span>
             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Seção 02 - Convite Aristocrata */}
+      <section className="relative py-24 md:py-32 px-6 bg-black flex flex-col items-center text-center">
+        <div className="max-w-4xl w-full flex flex-col items-center">
+          <h2 className="font-headline text-2xl md:text-4xl font-light text-white/90 uppercase tracking-[4px] mb-4">
+            CONVITE: SEJA UM ARISTOCRATA
+          </h2>
+          <p className="text-sm md:text-base text-white/40 font-light tracking-wide mb-12">
+            Um convite exclusivo para membros exclusivos
+          </p>
+          
+          <div className="relative w-full max-w-3xl aspect-[16/9] md:aspect-[1.8/1] overflow-hidden">
+            {invitationImg && (
+              <Image
+                src={invitationImg.imageUrl}
+                alt="Convite Aristocrata Montalcino"
+                fill
+                className="object-contain"
+                data-ai-hint="luxury invitation"
+              />
+            )}
           </div>
         </div>
       </section>
