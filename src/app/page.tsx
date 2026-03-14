@@ -29,15 +29,15 @@ export default function LandingPage() {
       
       {/* 1. Header */}
       <header className={cn(
-        "fixed top-0 left-0 right-0 z-50 transition-all duration-500 py-4 px-6 md:px-12 flex items-center justify-between",
-        scrolled ? "luxury-blur-header border-b border-white/5 py-3" : "bg-transparent"
+        "fixed top-0 left-0 right-0 z-50 transition-all duration-500 py-6 px-6 md:px-12 flex items-center justify-between",
+        scrolled ? "luxury-blur-header border-b border-white/5 py-4" : "bg-transparent"
       )}>
         <div className="flex-1 hidden md:block"></div>
         <div className="flex flex-col items-center group cursor-pointer">
           {logoImg && (
             <div className={cn(
               "relative transition-all duration-700 group-hover:scale-105",
-              scrolled ? "w-20 h-20" : "w-32 h-32"
+              scrolled ? "w-32 h-32" : "w-64 h-64"
             )}>
               <Image
                 src={logoImg.imageUrl}
@@ -57,7 +57,7 @@ export default function LandingPage() {
       </header>
 
       {/* 2. Hero Section */}
-      <section className="relative min-h-screen flex flex-col items-center justify-center pt-32 pb-12 px-6 overflow-hidden bg-forest-green">
+      <section className="relative min-h-screen flex flex-col items-center justify-center pt-48 pb-12 px-6 overflow-hidden bg-forest-green">
         <div className="absolute inset-0 z-0 opacity-20 pointer-events-none">
           {heroImg && (
             <Image
@@ -73,9 +73,6 @@ export default function LandingPage() {
         </div>
 
         <div className="relative z-10 max-w-5xl w-full text-center flex flex-col items-center">
-          <span className="animate-fade-in-up uppercase text-[10px] tracking-[4px] text-aged-gold font-bold mb-8">
-            PARA QUEM NÃO ACEITA O COMUM.
-          </span>
           <h1 className="animate-fade-in-up animate-delay-1 font-headline text-5xl md:text-8xl font-light mb-10 leading-[1.05] tracking-tight text-off-white">
             Não use apenas um perfume. <br />
             <span className="italic font-normal">Deixe uma marca.</span>
@@ -230,7 +227,7 @@ export default function LandingPage() {
       <footer className="py-24 px-6 border-t border-white/5 bg-forest-green flex flex-col items-center">
         <div className="max-w-6xl w-full flex flex-col items-center gap-12">
           {logoImg && (
-            <div className="relative w-24 h-24">
+            <div className="relative w-40 h-40">
               <Image
                 src={logoImg.imageUrl}
                 alt="Montalcino Society Logo"
