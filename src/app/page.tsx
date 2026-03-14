@@ -313,8 +313,6 @@ export default function LandingPage() {
           
           <div className="flex flex-col md:flex-row items-center gap-10 md:gap-16 mb-20 md:mb-32 w-full justify-center">
             <div className="relative w-40 h-40 md:w-56 md:h-56 flex items-center justify-center">
-              <div className="absolute inset-0 border-[1px] border-aged-gold/30 rounded-full animate-pulse"></div>
-              <div className="absolute inset-3 border-[1px] border-aged-gold/20 rounded-full rotate-45"></div>
               {guaranteeImg && (
                 <div className="relative z-10 w-full h-full flex items-center justify-center scale-90 md:scale-100">
                   <Image
@@ -326,7 +324,6 @@ export default function LandingPage() {
                   />
                 </div>
               )}
-              <div className="absolute -top-1 left-1/2 -translate-x-1/2 w-1.5 h-1.5 bg-aged-gold rounded-full shadow-[0_0_10px_rgba(197,168,105,1)]"></div>
             </div>
 
             <div className="text-center md:text-left max-w-md px-4">
