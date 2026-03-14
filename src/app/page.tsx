@@ -17,25 +17,25 @@ export default function LandingPage() {
   // Ref para a seção de animação do convite
   const invitationSectionRef = useRef<HTMLElement>(null);
   
-  // Captura o progresso do scroll especificamente nesta seção
+  // Captura o progresso do scroll especificamente nesta seção (600vh de altura para um scroll longo e suave)
   const { scrollYProgress } = useScroll({
     target: invitationSectionRef,
     offset: ["start start", "end end"]
   });
 
   // Transformações baseadas no scroll
-  // Apenas o convite (envelope) aumenta de tamanho (de 1x para 6x)
-  const scale = useTransform(scrollYProgress, [0, 0.85], [1, 6]);
+  // Apenas o convite (envelope) aumenta de tamanho (de 1x para 8x)
+  const scale = useTransform(scrollYProgress, [0, 0.8], [1, 8]);
   
-  // Opacidade e Blur para a transição suave para a próxima seção
-  const opacity = useTransform(scrollYProgress, [0.7, 0.95], [1, 0]);
-  const blur = useTransform(scrollYProgress, [0.75, 0.95], ["blur(0px)", "blur(20px)"]);
+  // Opacidade e Blur para a transição suave para a próxima seção no final do scroll
+  const opacity = useTransform(scrollYProgress, [0.7, 0.9], [1, 0]);
+  const blur = useTransform(scrollYProgress, [0.75, 0.9], ["blur(0px)", "blur(20px)"]);
 
   return (
-    <div className="flex flex-col min-h-screen text-off-white selection:bg-aged-gold selection:text-forest-green overflow-x-hidden">
+    <div className="flex flex-col min-h-screen text-off-white selection:bg-aged-gold selection:text-forest-green overflow-x-hidden bg-forest-green">
       
       {/* Hero Section */}
-      <section className="relative min-h-screen flex flex-col items-center justify-center px-6 overflow-hidden bg-forest-green">
+      <section className="relative min-h-screen flex flex-col items-center justify-center px-6 overflow-hidden">
         <div className="absolute inset-0 z-0 opacity-25 pointer-events-none">
           {heroImg && (
             <Image
@@ -74,7 +74,11 @@ export default function LandingPage() {
             </p>
             
             <div className="animate-fade-in-up animate-delay-3">
-              <Button size="lg" className="sharp-button gold-glow bg-aged-gold text-forest-green hover:bg-[#b89a5e] transition-all duration-300 h-16 px-14 text-sm font-bold uppercase tracking-[2px]">
+              <Button 
+                onClick={() => invitationSectionRef.current?.scrollIntoView({ behavior: 'smooth' })}
+                size="lg" 
+                className="sharp-button gold-glow bg-aged-gold text-forest-green hover:bg-[#b89a5e] transition-all duration-300 h-16 px-14 text-sm font-bold uppercase tracking-[2px]"
+              >
                 [ SOLICITAR MEU CONVITE ]
               </Button>
             </div>
@@ -82,23 +86,23 @@ export default function LandingPage() {
         </div>
       </section>
 
-      {/* Seção 02 - Convite Aristocrata com Zoom Imersivo */}
+      {/* Seção 02 - Convite Aristocrata com Zoom Imersivo (Tela Travada) */}
       <section 
         ref={invitationSectionRef}
         className="relative h-[600vh] bg-black"
       >
-        <div className="sticky top-0 h-screen w-full flex flex-col items-center justify-center px-6 overflow-visible">
+        <div className="sticky top-0 h-screen w-full flex flex-col items-center justify-start overflow-visible pt-80 px-6">
           
           <motion.div 
             style={{ opacity, filter: blur }}
-            className="relative flex flex-col items-center w-full max-w-4xl z-10 origin-center pt-80"
+            className="relative flex flex-col items-center w-full max-w-4xl z-10 origin-center"
           >
-            {/* Texto Estático: Não aumenta de tamanho, mantendo a legibilidade */}
-            <div className="text-center mb-10 pointer-events-none">
-              <h2 className="font-headline text-lg md:text-2xl lg:text-3xl font-light text-white uppercase tracking-[12px] mb-3">
+            {/* Texto Estático: Não aumenta de tamanho, mantendo a legibilidade aristocrática */}
+            <div className="text-center mb-16 pointer-events-none">
+              <h2 className="font-headline text-base md:text-xl font-light text-white uppercase tracking-[12px] mb-4">
                 CONVITE: SEJA UM ARISTOCRATA
               </h2>
-              <p className="text-[10px] md:text-sm text-white/40 font-light tracking-[4px] uppercase">
+              <p className="text-[9px] md:text-[11px] text-white/40 font-light tracking-[4px] uppercase">
                 Um convite exclusivo para membros exclusivos
               </p>
             </div>
