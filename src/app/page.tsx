@@ -106,7 +106,7 @@ export default function LandingPage() {
             </p>
           </div>
 
-          {/* Envelope com Zoom - Posicionado bem mais embaixo */}
+          {/* Envelope com Zoom */}
           <motion.div 
             style={{ scale, opacity, filter: blur }}
             className="relative w-full max-w-3xl z-10 origin-center flex items-center justify-center overflow-visible translate-y-[25vh]"
@@ -198,6 +198,47 @@ export default function LandingPage() {
                 Enquanto a maioria consome o óbvio em prateleiras de shopping, aqui você domina fragrâncias raras, escalando seu repertório olfativo com clareza e autoridade real.
               </p>
             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Seção 05 - Requisição de Entrada (Estilo Imagem Anexa) */}
+      <section className="relative bg-black py-40 px-6 overflow-hidden flex flex-col items-center justify-center text-center">
+        {/* Watermark Background */}
+        <div className="absolute inset-0 opacity-[0.03] select-none pointer-events-none flex flex-wrap gap-16 justify-center items-center rotate-[-12deg] scale-150">
+          {Array.from({ length: 24 }).map((_, i) => (
+            <span key={i} className="text-5xl font-headline font-black whitespace-nowrap text-white tracking-widest">
+              MONTALCINO SOCIETY
+            </span>
+          ))}
+        </div>
+
+        <div className="relative z-10 max-w-4xl w-full flex flex-col items-center">
+          {/* Top Divider Line (Aged Gold) */}
+          <div className="w-24 h-[3px] bg-aged-gold mb-14 shadow-[0_0_20px_rgba(197,168,105,0.6)]"></div>
+
+          <h2 className="font-headline text-white text-4xl md:text-7xl font-bold tracking-tight mb-10">
+            Requisição de Entrada
+          </h2>
+
+          <p className="text-white/60 text-base md:text-2xl font-light leading-relaxed mb-20 max-w-3xl">
+            Você deve estar se perguntando: Por que o acesso é tão direto? Quem busca a Montalcino Society não hesita diante do extraordinário. Não precisamos de filtros quando a própria essência separa quem está pronto de quem ainda não despertou.
+          </p>
+
+          <div className="relative inline-flex items-center group">
+            <div className="absolute -left-14 z-10 w-28 h-28 transition-transform duration-500 group-hover:scale-110 drop-shadow-2xl pointer-events-none">
+               <Image
+                src="https://files.catbox.moe/594962.png"
+                alt="Selo de Cera"
+                fill
+                className="object-contain"
+              />
+            </div>
+            <Button 
+              className="relative h-20 pl-16 pr-14 bg-white hover:bg-off-white text-black sharp-button font-playfair italic text-2xl transition-all duration-300 shadow-[0_0_40px_rgba(255,255,255,0.1)]"
+            >
+              Aceitar Convite
+            </Button>
           </div>
         </div>
       </section>
