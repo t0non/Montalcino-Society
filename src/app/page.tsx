@@ -99,9 +99,9 @@ export default function LandingPage() {
           <div className="absolute inset-0 bg-gradient-to-b from-forest-green via-transparent to-forest-green"></div>
         </div>
 
-        <div className="relative z-10 w-full flex flex-col items-center max-w-5xl mx-auto text-center -mt-4 md:-mt-8">
+        <div className="relative z-10 w-full flex flex-col items-center max-w-5xl mx-auto text-center -mt-12 md:-mt-20">
           {logoImg && (
-            <div className="relative w-20 h-20 md:w-32 md:h-32 mb-4 md:mb-6 animate-fade-in-up">
+            <div className="relative w-24 h-24 md:w-36 md:h-36 mb-4 md:mb-6 animate-fade-in-up">
               <Image
                 src={logoImg.imageUrl}
                 alt="Montalcino Society Logo"
@@ -245,7 +245,7 @@ export default function LandingPage() {
       </section>
 
       {/* Seção 05 - Ruptura com a Perfumaria Comercial */}
-      <section className="relative bg-black py-20 md:py-40 px-6 overflow-hidden flex flex-col items-center justify-center text-center z-40">
+      <section className="relative bg-black py-12 md:py-24 px-6 overflow-hidden flex flex-col items-center justify-center text-center z-40">
         {/* Deep luxury glow for black section */}
         <div className="absolute bottom-0 left-0 w-[500px] h-[500px] bg-aged-gold/12 blur-[120px] rounded-full pointer-events-none z-0"></div>
         
@@ -273,11 +273,11 @@ export default function LandingPage() {
         </div>
 
         <div className="relative z-10 max-w-5xl w-full flex flex-col items-center">
-          <h2 className="font-headline text-white text-lg md:text-4xl lg:text-5xl font-bold tracking-[2px] md:tracking-[4px] mb-8 md:mb-12 max-w-4xl leading-tight px-4 uppercase">
-            A <span className="font-playfair text-aged-gold uppercase">Montalcino</span> nasceu para romper com o óbvio que virou a perfumaria comercial.
+          <h2 className="font-headline text-white text-lg md:text-4xl lg:text-5xl font-bold tracking-[2px] md:tracking-[4px] mb-4 md:mb-6 max-w-4xl leading-tight px-4 uppercase">
+            A <span className="font-playfair text-aged-gold uppercase">MONTALCINO</span> nasceu para romper com o óbvio que virou a perfumaria comercial.
           </h2>
 
-          <div className="flex flex-col gap-5 md:gap-8 text-white/70 text-sm md:text-xl font-light leading-relaxed max-w-3xl px-4">
+          <div className="flex flex-col gap-3 md:gap-4 text-white/70 text-sm md:text-xl font-light leading-relaxed max-w-3xl px-4">
             <p>
               Fragrâncias genéricas. Marketing de shopping. E uma multidão que usa o mesmo cheiro sem nunca expressar sua verdadeira identidade.
             </p>
@@ -287,7 +287,7 @@ export default function LandingPage() {
             <p>
               Aqui além do acesso ao acervo, você recebe o <span className="text-white font-medium italic">Método de Escalonamento Olfativo</span>. Com ele, você vai descobrir notas que dominam ambientes e como criar camadas de fragrâncias que te tornam inesquecível.
             </p>
-            <p className="text-white font-medium mt-4">
+            <p className="text-white font-medium mt-2">
               Entrando na Society você tem acesso total para testar por 7 dias.
             </p>
           </div>
