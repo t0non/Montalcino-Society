@@ -7,7 +7,6 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { ArrowRight, Star, ShieldCheck, Truck } from 'lucide-react';
-import { cn } from '@/lib/utils';
 
 export default function LandingPage() {
   const heroImg = PlaceHolderImages.find(img => img.id === 'hero-perfume');
@@ -17,11 +16,11 @@ export default function LandingPage() {
   return (
     <div className="flex flex-col min-h-screen text-off-white selection:bg-aged-gold selection:text-forest-green overflow-x-hidden">
       
-      {/* 1. Header (Static and Centralized) */}
-      <header className="relative w-full py-12 px-6 flex items-center justify-center bg-forest-green">
+      {/* 1. Header (Estático e Centralizado) */}
+      <header className="relative w-full py-10 px-6 flex items-center justify-center bg-forest-green">
         <div className="flex flex-col items-center">
           {logoImg && (
-            <div className="relative w-56 h-56 md:w-64 md:h-64">
+            <div className="relative w-40 h-40 md:w-48 md:h-48 transition-all duration-500">
               <Image
                 src={logoImg.imageUrl}
                 alt="Montalcino Society Logo"
@@ -201,12 +200,12 @@ export default function LandingPage() {
       <footer className="py-24 px-6 border-t border-white/5 bg-forest-green flex flex-col items-center">
         <div className="max-w-6xl w-full flex flex-col items-center gap-12">
           {logoImg && (
-            <div className="relative w-32 h-32">
+            <div className="relative w-24 h-24">
               <Image
                 src={logoImg.imageUrl}
                 alt="Montalcino Society Logo"
                 fill
-                className="object-contain"
+                className="object-contain opacity-60 hover:opacity-100 transition-opacity duration-500"
               />
             </div>
           )}
