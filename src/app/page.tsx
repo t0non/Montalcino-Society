@@ -1,4 +1,3 @@
-
 "use client";
 
 import React, { useRef, useState, useEffect } from 'react';
@@ -56,8 +55,8 @@ export default function LandingPage() {
     invitationSectionRef.current?.scrollIntoView({ behavior: 'smooth' });
   };
 
-  const fatButtonClasses = "group relative h-18 md:h-22 pl-14 md:pl-18 pr-12 md:pr-16 sharp-button font-playfair italic text-xl md:text-2xl transition-all duration-500 shadow-[0_20px_40px_rgba(0,0,0,0.3)] w-fit mx-auto overflow-visible";
-  const sealClasses = "absolute -left-10 md:-left-14 z-10 w-20 h-20 md:w-28 md:h-28 transition-transform duration-500 group-hover:scale-110 drop-shadow-2xl pointer-events-none top-1/2 -translate-y-1/2";
+  const fatButtonClasses = "group relative h-18 md:h-22 pl-14 md:pl-20 pr-12 md:pr-14 sharp-button font-headline font-bold uppercase tracking-[4px] text-sm md:text-lg transition-all duration-500 shadow-[0_20px_40px_rgba(0,0,0,0.3)] w-fit mx-auto overflow-visible";
+  const sealClasses = "absolute -left-8 md:-left-12 z-10 w-20 h-20 md:w-28 md:h-28 transition-transform duration-500 group-hover:scale-110 drop-shadow-2xl pointer-events-none top-1/2 -translate-y-1/2";
 
   const FatButton = ({ children, className, onClick }: { children: React.ReactNode, className?: string, onClick?: () => void }) => (
     <div className="relative inline-flex items-center group mx-auto">
@@ -82,7 +81,7 @@ export default function LandingPage() {
     <div className="flex flex-col min-h-screen text-off-white selection:bg-aged-gold selection:text-forest-green overflow-x-hidden bg-forest-green">
       
       {/* Hero Section */}
-      <section className="relative min-h-screen flex flex-col items-center justify-between py-12 md:py-24 px-6 overflow-hidden">
+      <section className="relative min-h-[110vh] flex flex-col items-center justify-between py-24 md:py-32 px-6 overflow-hidden">
         <div className="absolute inset-0 z-0 opacity-25 pointer-events-none">
           {heroImg && (
             <Image
@@ -212,7 +211,7 @@ export default function LandingPage() {
           <div className="bg-white rounded-[32px] md:rounded-[40px] p-8 md:p-16 shadow-[0_0_60px_rgba(197,168,105,0.12)] border border-aged-gold/5 flex flex-col gap-8 md:gap-10 relative overflow-hidden">
             <div className="absolute top-0 left-0 w-full h-full bg-gradient-to-br from-aged-gold/5 via-transparent to-aged-gold/5 pointer-events-none"></div>
             
-            <div className="relative z-10 flex gap-4 md:gap-8 items-start">
+            <div className="relative z-10 flex flex-col md:flex-row gap-4 md:gap-8 items-start">
               <div className="mt-1 flex-shrink-0">
                 <Crown className="w-5 h-5 md:w-6 md:h-6 text-aged-gold" />
               </div>
@@ -221,7 +220,7 @@ export default function LandingPage() {
               </p>
             </div>
 
-            <div className="relative z-10 flex gap-4 md:gap-8 items-start">
+            <div className="relative z-10 flex flex-col md:flex-row gap-4 md:gap-8 items-start">
               <div className="mt-1 flex-shrink-0">
                 <Gem className="w-5 h-5 md:w-6 md:h-6 text-aged-gold" />
               </div>
@@ -243,9 +242,9 @@ export default function LandingPage() {
         </div>
         
         <div className="absolute inset-0 z-0 pointer-events-none overflow-hidden">
-          {particles.map((p) => (
+          {particles.map((p, i) => (
             <div 
-              key={p.id} 
+              key={i} 
               className="absolute bg-white rounded-full opacity-20"
               style={{
                 width: p.width,
@@ -259,7 +258,7 @@ export default function LandingPage() {
         </div>
 
         <div className="relative z-10 max-w-5xl w-full flex flex-col items-center">
-          <h2 className="font-headline text-white text-xl md:text-5xl font-bold tracking-tight mb-8 md:mb-12 max-w-4xl leading-tight px-4">
+          <h2 className="font-headline text-white text-xl md:text-5xl font-bold tracking-tight mb-8 md:mb-12 max-w-4xl leading-tight px-4 uppercase tracking-[4px]">
             A Montalcino nasceu para romper com o óbvio que virou a perfumaria comercial.
           </h2>
 
@@ -293,7 +292,7 @@ export default function LandingPage() {
         <div className="relative z-10 max-w-4xl w-full flex flex-col items-center">
           <div className="w-12 md:w-24 h-[2px] md:h-[3px] bg-aged-gold mb-10 md:mb-14 shadow-[0_0_20px_rgba(197,168,105,0.6)]"></div>
 
-          <h2 className="font-headline text-white text-3xl md:text-7xl font-bold tracking-tight mb-8 md:mb-10 px-4">
+          <h2 className="font-headline text-white text-3xl md:text-7xl font-bold tracking-tight mb-8 md:mb-10 px-4 uppercase">
             Requisição de Entrada
           </h2>
 
@@ -314,20 +313,19 @@ export default function LandingPage() {
           <div className="flex flex-col md:flex-row items-center gap-10 md:gap-16 mb-20 md:mb-32 w-full justify-center">
             <div className="relative w-40 h-40 md:w-56 md:h-56 flex items-center justify-center">
               {guaranteeImg && (
-                <div className="relative z-10 w-full h-full flex items-center justify-center scale-90 md:scale-100">
+                <div className="relative z-10 w-full h-full flex items-center justify-center">
                   <Image
                     src={guaranteeImg.imageUrl}
                     alt={guaranteeImg.description}
                     fill
                     className="object-contain"
-                    data-ai-hint="gold guarantee"
                   />
                 </div>
               )}
             </div>
 
             <div className="text-center md:text-left max-w-md px-4">
-              <h3 className="font-headline text-2xl md:text-4xl font-bold text-white mb-4 leading-tight">
+              <h3 className="font-headline text-2xl md:text-4xl font-bold text-white mb-4 leading-tight uppercase tracking-[2px]">
                 E sim: Você tem 7 dias de garantia incondicional.
               </h3>
               <p className="text-white/40 text-xs md:text-base font-light tracking-wide leading-relaxed">
