@@ -6,7 +6,7 @@ import Image from 'next/image';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
-import { LogIn, ArrowRight } from 'lucide-react';
+import { LogIn, ArrowRight, Star, ShieldCheck, Truck } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
 export default function LandingPage() {
@@ -22,6 +22,7 @@ export default function LandingPage() {
 
   const heroImg = PlaceHolderImages.find(img => img.id === 'hero-perfume');
   const logoImg = PlaceHolderImages.find(img => img.id === 'logo-montalcino');
+  const collectionImg = PlaceHolderImages.find(img => img.id === 'perfume-collection');
 
   return (
     <div className="flex flex-col min-h-screen text-off-white selection:bg-aged-gold selection:text-forest-green overflow-x-hidden">
@@ -112,7 +113,75 @@ export default function LandingPage() {
         </div>
       </section>
 
-      {/* 4. O Clube (Como Funciona) */}
+      {/* 4. Fragrâncias em Destaque */}
+      <section className="py-24 md:py-32 px-6 bg-forest-green/95">
+        <div className="max-w-6xl mx-auto">
+          <div className="flex flex-col md:flex-row items-end justify-between mb-16 gap-8">
+            <div className="max-w-2xl">
+              <span className="uppercase text-[10px] tracking-[3px] text-aged-gold font-bold mb-4 block">CURADORIA PREMIUM</span>
+              <h2 className="font-headline text-4xl md:text-6xl font-light tracking-tight text-off-white">
+                Fragrâncias que definem presença.
+              </h2>
+            </div>
+            <div className="hidden md:block">
+               <p className="text-off-white/50 text-sm uppercase tracking-widest font-medium">Acervo Atualizado Semanalmente</p>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-1">
+            {[
+              { name: "Oud Imperial", brand: "Montalcino Private", note: "Amadeirado Nobre" },
+              { name: "Saffron Night", brand: "Special Reserve", note: "Especiado Quente" },
+              { name: "Azure Coast", brand: "Essence Club", note: "Cítrico Sofisticado" }
+            ].map((perfume, idx) => (
+              <div key={idx} className="group relative aspect-[3/4] overflow-hidden bg-card/50 flex flex-col justify-end p-8 border border-white/5">
+                <div className="absolute inset-0 opacity-40 group-hover:opacity-60 transition-opacity duration-700">
+                  {collectionImg && (
+                    <Image
+                      src={collectionImg.imageUrl}
+                      alt={perfume.name}
+                      fill
+                      className="object-cover transition-transform duration-1000 group-hover:scale-110"
+                      data-ai-hint="luxury fragrance"
+                    />
+                  )}
+                </div>
+                <div className="relative z-10 translate-y-4 group-hover:translate-y-0 transition-transform duration-500">
+                  <span className="text-aged-gold text-[10px] uppercase tracking-[2px] font-bold mb-2 block">{perfume.brand}</span>
+                  <h3 className="font-headline text-2xl font-light mb-1 uppercase tracking-widest">{perfume.name}</h3>
+                  <p className="text-off-white/40 text-xs uppercase tracking-widest mb-6">{perfume.note}</p>
+                  <Button variant="link" className="p-0 text-aged-gold uppercase text-[10px] tracking-[2px] font-bold h-auto opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+                    SABER MAIS
+                  </Button>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 5. Benefícios */}
+      <section className="py-20 px-6 bg-off-white text-forest-green border-y border-aged-gold/10">
+        <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-12">
+          <div className="flex flex-col items-center text-center">
+            <ShieldCheck className="w-8 h-8 text-aged-gold mb-4" />
+            <h4 className="font-headline text-lg font-semibold uppercase tracking-widest mb-2">Originalidade</h4>
+            <p className="text-sm opacity-60 font-light">Apenas decants de fragrâncias 100% originais e lacradas.</p>
+          </div>
+          <div className="flex flex-col items-center text-center">
+            <Star className="w-8 h-8 text-aged-gold mb-4" />
+            <h4 className="font-headline text-lg font-semibold uppercase tracking-widest mb-2">Curadoria</h4>
+            <p className="text-sm opacity-60 font-light">Especialistas que selecionam o que há de melhor no mundo.</p>
+          </div>
+          <div className="flex flex-col items-center text-center">
+            <Truck className="w-8 h-8 text-aged-gold mb-4" />
+            <h4 className="font-headline text-lg font-semibold uppercase tracking-widest mb-2">Frete Grátis</h4>
+            <p className="text-sm opacity-60 font-light">Entrega segura e gratuita em todo o território nacional.</p>
+          </div>
+        </div>
+      </section>
+
+      {/* 6. O Clube (Como Funciona) */}
       <section className="py-24 md:py-32 px-6 bg-forest-green flex flex-col items-center">
         <div className="max-w-6xl w-full">
           <div className="text-center mb-16 md:mb-24">
@@ -160,7 +229,7 @@ export default function LandingPage() {
         </div>
       </section>
 
-      {/* 5. Footer */}
+      {/* 7. Footer */}
       <footer className="py-16 md:py-24 px-6 border-t border-white/5 bg-forest-green flex flex-col items-center">
         <div className="max-w-6xl w-full flex flex-col md:flex-row items-center justify-between gap-12">
           <div className="flex flex-col items-center md:items-start gap-4">
