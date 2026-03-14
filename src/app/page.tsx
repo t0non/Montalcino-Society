@@ -14,18 +14,20 @@ export default function LandingPage() {
   const collectionImg = PlaceHolderImages.find(img => img.id === 'perfume-collection');
   const invitationImg = PlaceHolderImages.find(img => img.id === 'invitation-envelope');
 
-  // Refs para animação de scroll
+  // Ref para a seção de animação do convite
   const invitationSectionRef = useRef<HTMLElement>(null);
   
-  // Aumentamos a "distância" do scroll para 600vh para suavizar o movimento
+  // Captura o progresso do scroll especificamente nesta seção
   const { scrollYProgress } = useScroll({
     target: invitationSectionRef,
     offset: ["start start", "end end"]
   });
 
-  // Transformações para o efeito de "zoom imersivo" apenas na imagem
-  const scale = useTransform(scrollYProgress, [0, 0.85], [1, 5.5]);
-  // Opacidade e Blur aplicados ao grupo para a transição de seção
+  // Transformações baseadas no scroll
+  // Apenas o convite (envelope) aumenta de tamanho (de 1x para 6x)
+  const scale = useTransform(scrollYProgress, [0, 0.85], [1, 6]);
+  
+  // Opacidade e Blur para a transição suave para a próxima seção
   const opacity = useTransform(scrollYProgress, [0.7, 0.95], [1, 0]);
   const blur = useTransform(scrollYProgress, [0.75, 0.95], ["blur(0px)", "blur(20px)"]);
 
@@ -80,7 +82,7 @@ export default function LandingPage() {
         </div>
       </section>
 
-      {/* Seção 02 - Convite Aristocrata */}
+      {/* Seção 02 - Convite Aristocrata com Zoom Imersivo */}
       <section 
         ref={invitationSectionRef}
         className="relative h-[600vh] bg-black"
@@ -89,14 +91,14 @@ export default function LandingPage() {
           
           <motion.div 
             style={{ opacity, filter: blur }}
-            className="relative flex flex-col items-center w-full max-w-4xl z-10 origin-center pt-64 md:pt-80"
+            className="relative flex flex-col items-center w-full max-w-4xl z-10 origin-center pt-80"
           >
-            {/* Texto Estático: Menor e posicionado mais embaixo */}
+            {/* Texto Estático: Não aumenta de tamanho, mantendo a legibilidade */}
             <div className="text-center mb-10 pointer-events-none">
-              <h2 className="font-headline text-lg md:text-2xl lg:text-3xl font-light text-white/80 uppercase tracking-[6px] md:tracking-[12px] mb-3">
+              <h2 className="font-headline text-lg md:text-2xl lg:text-3xl font-light text-white uppercase tracking-[12px] mb-3">
                 CONVITE: SEJA UM ARISTOCRATA
               </h2>
-              <p className="text-[10px] md:text-sm text-white/30 font-light tracking-[3px] uppercase">
+              <p className="text-[10px] md:text-sm text-white/40 font-light tracking-[4px] uppercase">
                 Um convite exclusivo para membros exclusivos
               </p>
             </div>
@@ -112,6 +114,7 @@ export default function LandingPage() {
                   alt="Convite Aristocrata Montalcino"
                   fill
                   className="object-contain"
+                  priority
                   data-ai-hint="luxury invitation"
                 />
               )}
