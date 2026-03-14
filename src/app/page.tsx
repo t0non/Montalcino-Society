@@ -24,11 +24,8 @@ export default function LandingPage() {
   });
 
   // Transformações para o Envelope (Zoom scrubbing)
-  // Escala agressiva para preencher a tela
   const scale = useTransform(scrollYProgress, [0, 0.85], [1, 20]);
-  // Opacidade diminui conforme preenche a tela para revelar o fundo
   const opacity = useTransform(scrollYProgress, [0.75, 0.95], [1, 0]);
-  // Desfoque para suavizar a transição final
   const blur = useTransform(scrollYProgress, [0.8, 1], ["blur(0px)", "blur(20px)"]);
   
   // Transição de fundo do preto para o branco (White & Gold Style)
@@ -167,7 +164,7 @@ export default function LandingPage() {
               />
             </div>
             <Button 
-              className="relative h-16 pl-14 pr-12 bg-forest-green hover:bg-[#2a3a2f] text-off-white sharp-button font-headline font-bold text-sm uppercase tracking-[3px] transition-all duration-300 shadow-2xl"
+              className="relative h-16 pl-14 pr-12 bg-forest-green hover:bg-[#2a3a2f] text-off-white sharp-button font-playfair italic text-xl tracking-[1px] transition-all duration-300 shadow-2xl"
             >
               Aceitar Convite
             </Button>
