@@ -17,17 +17,17 @@ export default function LandingPage() {
   // Refs para animação de scroll
   const invitationSectionRef = useRef<HTMLElement>(null);
   
-  // Lógica de scroll para o convite - Aumentamos a "distância" do scroll
+  // Aumentamos a "distância" do scroll para 600vh para suavizar o movimento
   const { scrollYProgress } = useScroll({
     target: invitationSectionRef,
     offset: ["start start", "end end"]
   });
 
   // Transformações para o efeito de "zoom imersivo"
-  // Ajustamos os ranges para o conteúdo aparecer por mais tempo antes de sumir
+  // Ajustamos os ranges para o conteúdo aparecer por mais tempo e crescer de forma orgânica
   const scale = useTransform(scrollYProgress, [0, 0.85], [1, 5]);
-  const opacity = useTransform(scrollYProgress, [0.6, 0.95], [1, 0]);
-  const blur = useTransform(scrollYProgress, [0.7, 0.95], ["blur(0px)", "blur(20px)"]);
+  const opacity = useTransform(scrollYProgress, [0.7, 0.95], [1, 0]);
+  const blur = useTransform(scrollYProgress, [0.75, 0.95], ["blur(0px)", "blur(20px)"]);
 
   return (
     <div className="flex flex-col min-h-screen text-off-white selection:bg-aged-gold selection:text-forest-green overflow-x-hidden">
@@ -80,12 +80,12 @@ export default function LandingPage() {
         </div>
       </section>
 
-      {/* Seção 02 - Convite Aristocrata com Zoom Progressivo */}
+      {/* Seção 02 - Convite Aristocrata com Zoom Progressivo (Imersivo) */}
       <section 
         ref={invitationSectionRef}
-        className="relative h-[400vh] bg-black"
+        className="relative h-[600vh] bg-black"
       >
-        <div className="sticky top-0 h-screen w-full flex flex-col items-center justify-center px-6 pt-20 overflow-hidden">
+        <div className="sticky top-0 h-screen w-full flex flex-col items-center justify-center px-6 overflow-visible">
           
           <motion.div 
             style={{ scale, opacity, filter: blur }}
