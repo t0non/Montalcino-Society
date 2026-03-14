@@ -23,9 +23,9 @@ export default function LandingPage() {
     offset: ["start start", "end end"]
   });
 
-  // Transformações para o efeito de "zoom imersivo"
-  // O scale cresce de 1 a 5, a opacidade diminui no final e o blur aumenta
+  // Transformações para o efeito de "zoom imersivo" apenas na imagem
   const scale = useTransform(scrollYProgress, [0, 0.85], [1, 5]);
+  // Opacidade e Blur aplicados ao grupo para a transição de seção
   const opacity = useTransform(scrollYProgress, [0.7, 0.95], [1, 0]);
   const blur = useTransform(scrollYProgress, [0.75, 0.95], ["blur(0px)", "blur(20px)"]);
 
@@ -80,7 +80,7 @@ export default function LandingPage() {
         </div>
       </section>
 
-      {/* Seção 02 - Convite Aristocrata com Zoom Progressivo (Imersivo) */}
+      {/* Seção 02 - Convite Aristocrata com Zoom Apenas na Imagem */}
       <section 
         ref={invitationSectionRef}
         className="relative h-[600vh] bg-black"
@@ -88,10 +88,10 @@ export default function LandingPage() {
         <div className="sticky top-0 h-screen w-full flex flex-col items-center justify-center px-6 overflow-visible">
           
           <motion.div 
-            style={{ scale, opacity, filter: blur }}
+            style={{ opacity, filter: blur }}
             className="relative flex flex-col items-center w-full max-w-4xl z-10 origin-center pt-64"
           >
-            {/* Texto posicionado com margem superior maior para ficar mais embaixo e evitar cortes */}
+            {/* Texto Estático: Não escala no scroll */}
             <div className="text-center mb-12 pointer-events-none">
               <h2 className="font-headline text-2xl md:text-5xl font-light text-white/90 uppercase tracking-[12px] mb-8">
                 CONVITE: SEJA UM ARISTOCRATA
@@ -101,8 +101,11 @@ export default function LandingPage() {
               </p>
             </div>
 
-            {/* Imagem do Convite posicionado EMBAIXO da headline */}
-            <div className="relative w-full max-w-3xl aspect-[1.4/1]">
+            {/* Imagem do Convite: Único elemento que escala (Zoom) */}
+            <motion.div 
+              style={{ scale }}
+              className="relative w-full max-w-3xl aspect-[1.4/1] origin-center"
+            >
               {invitationImg && (
                 <Image
                   src={invitationImg.imageUrl}
@@ -112,7 +115,7 @@ export default function LandingPage() {
                   data-ai-hint="luxury invitation"
                 />
               )}
-            </div>
+            </motion.div>
           </motion.div>
         </div>
       </section>
