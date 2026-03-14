@@ -89,40 +89,37 @@ export default function LandingPage() {
       {/* Seção 02 - Convite Aristocrata com Scroll Pinning & Zoom Scrubbing */}
       <section 
         ref={invitationSectionRef}
-        className="relative h-[600vh] bg-black"
+        className="relative h-[400vh] bg-black"
       >
-        {/* Container Sticky: Trava a tela enquanto o utilizador faz o scroll da seção de 600vh */}
-        <div className="sticky top-0 h-screen w-full flex items-center justify-center overflow-hidden">
+        {/* Container Sticky: Trava a tela enquanto o utilizador faz o scroll da seção */}
+        <div className="sticky top-0 h-screen w-full flex flex-col items-center justify-center overflow-hidden">
           
-          <div className="relative flex flex-col items-center max-w-4xl w-full px-6">
-            
-            {/* Headline e Subheadline: Permanecem estáticas em escala e posição */}
-            <div className="text-center mb-12 z-20 pointer-events-none">
-              <h2 className="font-headline text-lg md:text-2xl font-light text-[#F5F5F0] uppercase tracking-[10px] mb-4">
-                CONVITE: SEJA UM ARISTOCRATA
-              </h2>
-              <p className="text-[10px] md:text-xs text-[#F5F5F0]/60 font-light tracking-[5px] uppercase">
-                Um convite exclusivo para membros exclusivos
-              </p>
-            </div>
-
-            {/* Envelope: O único elemento que sofre a escala (Zoom Scrubbing) */}
-            <motion.div 
-              style={{ scale, opacity, filter: blur }}
-              className="relative w-full max-w-2xl aspect-[1.4/1] z-10 origin-center"
-            >
-              {invitationImg && (
-                <Image
-                  src={invitationImg.imageUrl}
-                  alt="Convite Aristocrata Montalcino"
-                  fill
-                  className="object-contain"
-                  priority
-                  data-ai-hint="luxury invitation"
-                />
-              )}
-            </motion.div>
+          {/* Headline e Subheadline: Permanecem estáticas em escala e posição */}
+          <div className="text-center mb-12 z-20 pointer-events-none transform translate-y-16">
+            <h2 className="font-headline text-lg md:text-xl font-light text-[#F5F5F0] uppercase tracking-[10px] mb-4">
+              CONVITE: SEJA UM ARISTOCRATA
+            </h2>
+            <p className="text-[10px] md:text-xs text-[#F5F5F0]/60 font-light tracking-[5px] uppercase">
+              Um convite exclusivo para membros exclusivos
+            </p>
           </div>
+
+          {/* Envelope: O único elemento que sofre a escala (Zoom Scrubbing) */}
+          <motion.div 
+            style={{ scale, opacity, filter: blur }}
+            className="relative w-full max-w-2xl aspect-[1.4/1] z-10 origin-center flex items-center justify-center transform translate-y-16"
+          >
+            {invitationImg && (
+              <Image
+                src={invitationImg.imageUrl}
+                alt="Convite Aristocrata Montalcino"
+                fill
+                className="object-contain"
+                priority
+                data-ai-hint="luxury invitation"
+              />
+            )}
+          </motion.div>
         </div>
       </section>
 
