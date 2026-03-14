@@ -106,10 +106,10 @@ export default function LandingPage() {
             </p>
           </div>
 
-          {/* Envelope com Zoom - Posicionado mais embaixo */}
+          {/* Envelope com Zoom - Posicionado bem mais embaixo */}
           <motion.div 
             style={{ scale, opacity, filter: blur }}
-            className="relative w-full max-w-3xl z-10 origin-center flex items-center justify-center overflow-visible translate-y-[10vh]"
+            className="relative w-full max-w-3xl z-10 origin-center flex items-center justify-center overflow-visible translate-y-[25vh]"
           >
             {invitationImg && (
               <Image
