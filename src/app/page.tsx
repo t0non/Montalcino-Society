@@ -47,8 +47,12 @@ export default function LandingPage() {
   const opacity = useTransform(scrollYProgress, [0.7, 0.9], [1, 0]);
   const blur = useTransform(scrollYProgress, [0.7, 0.9], ["blur(0px)", "blur(20px)"]);
   
-  // Transição de fundo do preto para o branco
-  const sectionBg = useTransform(scrollYProgress, [0.75, 0.95], ["#000000", "#FFFFFF"]);
+  // Transição de fundo: Começa no Verde Floresta do Hero, vai para Preto e termina em Branco
+  const sectionBg = useTransform(
+    scrollYProgress, 
+    [0, 0.15, 0.8, 0.95], 
+    ["#3d5941", "#000000", "#000000", "#FFFFFF"]
+  );
 
   const handleScrollToInvitation = () => {
     invitationSectionRef.current?.scrollIntoView({ behavior: 'smooth' });
@@ -75,7 +79,7 @@ export default function LandingPage() {
 
         <div className="relative z-10 w-full flex flex-col items-center justify-center max-w-5xl mx-auto text-center pt-20">
           {logoImg && (
-            <div className="relative w-24 h-24 md:w-40 md:h-40 mb-8 animate-fade-in-up">
+            <div className="relative w-32 h-32 md:w-56 md:h-56 mb-8 animate-fade-in-up">
               <Image
                 src={logoImg.imageUrl}
                 alt="Montalcino Society Logo"
