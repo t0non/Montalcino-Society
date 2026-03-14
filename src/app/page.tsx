@@ -17,17 +17,14 @@ export default function LandingPage() {
   // Ref para a seção de animação do convite (Scroll Pinning)
   const invitationSectionRef = useRef<HTMLElement>(null);
   
-  // Captura o progresso do scroll na seção (600vh de altura para um scroll longo e controlado)
+  // Captura o progresso do scroll na seção
   const { scrollYProgress } = useScroll({
     target: invitationSectionRef,
     offset: ["start start", "end end"]
   });
 
   // Transformações para o Envelope (Zoom scrubbing)
-  // O envelope cresce de 1x para 8x enquanto o utilizador faz scroll
-  const scale = useTransform(scrollYProgress, [0, 0.8], [1, 8]);
-  
-  // Opacidade e Blur para a transição suave para a próxima seção no final do scroll
+  const scale = useTransform(scrollYProgress, [0, 0.8], [1, 12]);
   const opacity = useTransform(scrollYProgress, [0.7, 0.9], [1, 0]);
   const blur = useTransform(scrollYProgress, [0.7, 0.9], ["blur(0px)", "blur(20px)"]);
 
@@ -89,13 +86,11 @@ export default function LandingPage() {
       {/* Seção 02 - Convite Aristocrata com Scroll Pinning & Zoom Scrubbing */}
       <section 
         ref={invitationSectionRef}
-        className="relative h-[400vh] bg-black"
+        className="relative h-[500vh] bg-black"
       >
-        {/* Container Sticky: Trava a tela enquanto o utilizador faz o scroll da seção */}
         <div className="sticky top-0 h-screen w-full flex flex-col items-center justify-center overflow-hidden">
           
-          {/* Headline e Subheadline: Permanecem estáticas em escala e posição */}
-          <div className="text-center mb-12 z-20 pointer-events-none transform translate-y-16">
+          <div className="text-center z-20 pointer-events-none mb-12">
             <h2 className="font-headline text-lg md:text-xl font-light text-[#F5F5F0] uppercase tracking-[10px] mb-4">
               CONVITE: SEJA UM ARISTOCRATA
             </h2>
@@ -104,10 +99,9 @@ export default function LandingPage() {
             </p>
           </div>
 
-          {/* Envelope: O único elemento que sofre a escala (Zoom Scrubbing) */}
           <motion.div 
             style={{ scale, opacity, filter: blur }}
-            className="relative w-full max-w-2xl aspect-[1.4/1] z-10 origin-center flex items-center justify-center transform translate-y-16"
+            className="relative w-full max-w-2xl aspect-[1.4/1] z-10 origin-center flex items-center justify-center"
           >
             {invitationImg && (
               <Image
@@ -123,8 +117,57 @@ export default function LandingPage() {
         </div>
       </section>
 
+      {/* Seção de Oferta - Aristocrata Club Style */}
+      <section className="relative bg-off-white py-24 md:py-32 px-6 flex flex-col items-center justify-center text-center overflow-hidden">
+        <div className="max-w-4xl w-full flex flex-col items-center">
+          {logoImg && (
+            <div className="relative w-32 h-16 mb-8 opacity-40 grayscale">
+              <Image
+                src={logoImg.imageUrl}
+                alt="Aristocrata Club Logo"
+                fill
+                className="object-contain"
+              />
+            </div>
+          )}
+
+          <h2 className="font-headline text-[#8C4F29] text-xl md:text-3xl font-light tracking-[4px] uppercase mb-4 leading-tight max-w-2xl">
+            A MAIOR SOCIEDADE DE ALTA PERFUMARIA DO BRASIL
+          </h2>
+
+          <p className="text-[10px] md:text-xs text-[#8C4F29]/70 uppercase tracking-[2px] mb-4 italic">
+            Alguns terão essa assinatura na pele. A maioria só vai imaginar.
+          </p>
+
+          <div className="flex items-center gap-2 mb-10">
+            <span className="text-[#8C4F29] text-xl font-bold self-start mt-4 tracking-tighter">R$</span>
+            <span className="text-[#8C4F29] text-6xl md:text-9xl font-black tracking-tighter">INDEFINIDO</span>
+          </div>
+
+          <div className="relative inline-flex items-center group">
+            <div className="absolute -left-10 z-10 w-20 h-20 transition-transform duration-500 group-hover:scale-110">
+               <Image
+                src="https://files.catbox.moe/594962.png"
+                alt="Selo de Cera"
+                fill
+                className="object-contain"
+              />
+            </div>
+            <Button 
+              className="relative h-14 pl-12 pr-12 bg-[#8C4F29] hover:bg-[#6d3e20] text-off-white sharp-button font-bold text-sm tracking-[2px] uppercase transition-all duration-300 shadow-xl"
+            >
+              Aceitar Convite
+            </Button>
+          </div>
+
+          <p className="mt-8 font-headline text-[#8C4F29] text-xs md:text-sm tracking-[6px] uppercase font-light opacity-60">
+            ACESSO VITALÍCIO AO ACERVO
+          </p>
+        </div>
+      </section>
+
       {/* O Problema */}
-      <section className="relative z-20 py-28 md:py-40 px-6 bg-off-white text-forest-green flex items-center justify-center">
+      <section className="relative z-20 py-28 md:py-40 px-6 bg-off-white text-forest-green flex items-center justify-center border-t border-[#8C4F29]/10">
         <div className="max-w-4xl w-full text-center">
           <h2 className="font-headline text-3xl md:text-6xl font-light mb-10 tracking-tight leading-tight">
             Pare de comprar perfumes às cegas.
