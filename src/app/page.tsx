@@ -55,7 +55,7 @@ export default function LandingPage() {
     invitationSectionRef.current?.scrollIntoView({ behavior: 'smooth' });
   };
 
-  const fatButtonClasses = "group relative h-18 md:h-22 pl-14 md:pl-20 pr-12 md:pr-14 sharp-button font-playfair italic font-semibold tracking-[2px] text-lg md:text-2xl transition-all duration-500 shadow-[0_20px_40px_rgba(0,0,0,0.3)] w-fit mx-auto overflow-visible uppercase";
+  const fatButtonClasses = "group relative h-18 md:h-22 pl-14 md:pl-20 pr-12 md:pr-14 sharp-button font-playfair italic font-semibold tracking-[1px] text-lg md:text-2xl transition-all duration-500 shadow-[0_20px_40px_rgba(0,0,0,0.3)] w-fit mx-auto overflow-visible uppercase";
   const sealClasses = "absolute -left-8 md:-left-12 z-10 w-20 h-20 md:w-28 md:h-28 transition-transform duration-500 group-hover:scale-110 drop-shadow-2xl pointer-events-none top-1/2 -translate-y-1/2";
 
   const FatButton = ({ children, className, onClick }: { children: React.ReactNode, className?: string, onClick?: () => void }) => (
@@ -81,7 +81,7 @@ export default function LandingPage() {
     <div className="flex flex-col min-h-screen text-off-white selection:bg-aged-gold selection:text-forest-green overflow-x-hidden bg-forest-green">
       
       {/* Hero Section */}
-      <section className="relative h-screen flex flex-col items-center justify-start pt-6 md:pt-10 px-6 overflow-hidden">
+      <section className="relative h-screen flex flex-col items-center justify-start pt-4 md:pt-8 px-6 overflow-hidden">
         {/* Luxury Glow Hero */}
         <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-[600px] h-[600px] bg-aged-gold/15 blur-[120px] rounded-full pointer-events-none z-0"></div>
         
@@ -99,9 +99,9 @@ export default function LandingPage() {
           <div className="absolute inset-0 bg-gradient-to-b from-forest-green via-transparent to-forest-green"></div>
         </div>
 
-        <div className="relative z-10 w-full flex flex-col items-center max-w-5xl mx-auto text-center -mt-12 md:-mt-20">
+        <div className="relative z-10 w-full flex flex-col items-center max-w-5xl mx-auto text-center mt-4">
           {logoImg && (
-            <div className="relative w-24 h-24 md:w-36 md:h-36 mb-4 md:mb-6 animate-fade-in-up">
+            <div className="relative w-20 h-20 md:w-32 md:h-32 mb-4 md:mb-6 animate-fade-in-up">
               <Image
                 src={logoImg.imageUrl}
                 alt="Montalcino Society Logo"
@@ -137,7 +137,7 @@ export default function LandingPage() {
       {/* Seção 02 - Convite Aristocrata com Scroll Pinning & Zoom Scrubbing */}
       <section 
         ref={invitationSectionRef}
-        className="relative h-[250vh] z-30"
+        className="relative h-[250vh] z-30 -mt-20"
       >
         <motion.div 
           style={{ backgroundColor: sectionBg }}
@@ -245,39 +245,16 @@ export default function LandingPage() {
       </section>
 
       {/* Seção 05 - Ruptura com a Perfumaria Comercial */}
-      <section className="relative bg-black py-12 md:py-24 px-6 overflow-hidden flex flex-col items-center justify-center text-center z-40">
+      <section className="relative bg-black py-8 md:py-16 px-6 overflow-hidden flex flex-col items-center justify-center text-center z-40">
         {/* Deep luxury glow for black section */}
         <div className="absolute bottom-0 left-0 w-[500px] h-[500px] bg-aged-gold/12 blur-[120px] rounded-full pointer-events-none z-0"></div>
         
-        <div className="absolute inset-0 z-0 pointer-events-none opacity-20"
-          style={{
-            backgroundImage: `radial-gradient(circle, rgba(197,168,105,0.2) 1px, transparent 1px)`,
-            backgroundSize: '30px 30px'
-          }}>
-        </div>
-        
-        <div className="absolute inset-0 z-0 pointer-events-none overflow-hidden">
-          {particles.map((p, i) => (
-            <div 
-              key={i} 
-              className="absolute bg-white rounded-full opacity-20"
-              style={{
-                width: p.width,
-                height: p.height,
-                top: p.top,
-                left: p.left,
-                filter: 'blur(1px)'
-              }}
-            ></div>
-          ))}
-        </div>
-
         <div className="relative z-10 max-w-5xl w-full flex flex-col items-center">
-          <h2 className="font-headline text-white text-lg md:text-4xl lg:text-5xl font-bold tracking-[2px] md:tracking-[4px] mb-4 md:mb-6 max-w-4xl leading-tight px-4 uppercase">
-            A <span className="font-playfair text-aged-gold uppercase">MONTALCINO</span> nasceu para romper com o óbvio que virou a perfumaria comercial.
+          <h2 className="font-headline text-white text-lg md:text-4xl lg:text-5xl font-bold tracking-tight mb-4 md:mb-6 max-w-4xl leading-tight px-4 uppercase">
+            A <span className="font-playfair uppercase bg-gradient-to-b from-[#F5E6AD] via-[#C5A869] to-[#8B733D] bg-clip-text text-transparent tracking-[-0.05em] inline-block">MONTALCINO</span> nasceu para romper com o óbvio que virou a perfumaria comercial.
           </h2>
 
-          <div className="flex flex-col gap-3 md:gap-4 text-white/70 text-sm md:text-xl font-light leading-relaxed max-w-3xl px-4">
+          <div className="flex flex-col gap-2 md:gap-3 text-white/70 text-sm md:text-xl font-light leading-relaxed max-w-3xl px-4">
             <p>
               Fragrâncias genéricas. Marketing de shopping. E uma multidão que usa o mesmo cheiro sem nunca expressar sua verdadeira identidade.
             </p>
@@ -287,7 +264,7 @@ export default function LandingPage() {
             <p>
               Aqui além do acesso ao acervo, você recebe o <span className="text-white font-medium italic">Método de Escalonamento Olfativo</span>. Com ele, você vai descobrir notas que dominam ambientes e como criar camadas de fragrâncias que te tornam inesquecível.
             </p>
-            <p className="text-white font-medium mt-2">
+            <p className="text-white font-medium mt-1">
               Entrando na Society você tem acesso total para testar por 7 dias.
             </p>
           </div>
