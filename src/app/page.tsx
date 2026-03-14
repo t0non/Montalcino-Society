@@ -25,11 +25,10 @@ export default function LandingPage() {
   });
 
   // Transformações para o efeito de "zoom imersivo"
-  // Começa em 1 (tamanho original) e vai até 6 (zoom total)
-  const scale = useTransform(scrollYProgress, [0, 0.6], [1, 6]);
-  const opacity = useTransform(scrollYProgress, [0.4, 0.8], [1, 0]);
-  const blur = useTransform(scrollYProgress, [0.4, 0.8], ["blur(0px)", "blur(40px)"]);
-  const textOpacity = useTransform(scrollYProgress, [0, 0.2, 0.4], [1, 1, 0]);
+  // O scale afeta o bloco todo (texto + envelope)
+  const scale = useTransform(scrollYProgress, [0, 0.7], [1, 5]);
+  const opacity = useTransform(scrollYProgress, [0.4, 0.9], [1, 0]);
+  const blur = useTransform(scrollYProgress, [0.5, 0.9], ["blur(0px)", "blur(40px)"]);
 
   return (
     <div className="flex flex-col min-h-screen text-off-white selection:bg-aged-gold selection:text-forest-green overflow-x-hidden">
@@ -52,7 +51,7 @@ export default function LandingPage() {
 
         <div className="relative z-10 w-full flex flex-col items-center justify-center max-w-5xl mx-auto text-center">
           {logoImg && (
-            <div className="relative w-32 h-32 mb-8 animate-fade-in-up">
+            <div className="relative w-40 h-40 mb-4 animate-fade-in-up">
               <Image
                 src={logoImg.imageUrl}
                 alt="Montalcino Society Logo"
@@ -64,15 +63,11 @@ export default function LandingPage() {
           )}
 
           <div className="flex flex-col items-center max-w-4xl">
-            <h1 className="animate-fade-in-up animate-delay-1 font-headline text-4xl md:text-7xl font-light mb-6 leading-[1.1] tracking-tight text-off-white">
+            <h1 className="animate-fade-in-up animate-delay-1 font-headline text-4xl md:text-7xl font-light mb-8 leading-[1.1] tracking-tight text-off-white">
               Não use apenas um perfume. <br />
               <span className="italic font-normal">Deixe uma marca.</span>
             </h1>
             
-            <p className="animate-fade-in-up animate-delay-2 text-off-white/70 max-w-2xl text-lg md:text-xl font-light mb-10 leading-relaxed">
-              A Montalcino Society é o primeiro clube de alta perfumaria que entrega 3 fragrâncias exclusivas mensalmente na sua porta.
-            </p>
-
             <div className="animate-fade-in-up animate-delay-3">
               <Button size="lg" className="sharp-button gold-glow bg-aged-gold text-forest-green hover:bg-[#b89a5e] transition-all duration-300 h-16 px-14 text-sm font-bold uppercase tracking-[2px]">
                 [ SOLICITAR MEU CONVITE ]
@@ -90,30 +85,31 @@ export default function LandingPage() {
         <div className="sticky top-0 h-screen w-full flex flex-col items-center justify-center px-6 overflow-hidden">
           
           <motion.div 
-            style={{ opacity: textOpacity }}
-            className="absolute top-20 md:top-32 max-w-4xl w-full flex flex-col items-center text-center z-20 pointer-events-none"
-          >
-            <h2 className="font-headline text-2xl md:text-4xl font-light text-white/90 uppercase tracking-[8px] mb-4">
-              CONVITE: SEJA UM ARISTOCRATA
-            </h2>
-            <p className="text-[10px] md:text-xs text-white/40 font-light uppercase tracking-[4px]">
-              Reservado exclusivamente para membros selecionados
-            </p>
-          </motion.div>
-          
-          <motion.div 
             style={{ scale, opacity, filter: blur }}
-            className="relative w-full max-w-3xl aspect-[1.4/1] z-10"
+            className="relative flex flex-col items-center w-full max-w-4xl z-10"
           >
-            {invitationImg && (
-              <Image
-                src={invitationImg.imageUrl}
-                alt="Convite Aristocrata Montalcino"
-                fill
-                className="object-contain"
-                data-ai-hint="luxury invitation"
-              />
-            )}
+            {/* Texto posicionado ACIMA do convite */}
+            <div className="text-center mb-12 pointer-events-none">
+              <h2 className="font-headline text-2xl md:text-5xl font-light text-white/90 uppercase tracking-[12px] mb-6">
+                CONVITE: SEJA UM ARISTOCRATA
+              </h2>
+              <p className="text-[10px] md:text-xs text-white/40 font-light uppercase tracking-[6px]">
+                RESERVADO EXCLUSIVAMENTE PARA MEMBROS SELECIONADOS
+              </p>
+            </div>
+
+            {/* Imagem do Convite posicionado EMBAIXO da headline */}
+            <div className="relative w-full max-w-3xl aspect-[1.4/1]">
+              {invitationImg && (
+                <Image
+                  src={invitationImg.imageUrl}
+                  alt="Convite Aristocrata Montalcino"
+                  fill
+                  className="object-contain"
+                  data-ai-hint="luxury invitation"
+                />
+              )}
+            </div>
           </motion.div>
         </div>
       </section>
@@ -196,7 +192,7 @@ export default function LandingPage() {
       <footer className="py-24 px-6 border-t border-white/5 bg-forest-green flex flex-col items-center">
         <div className="max-w-6xl w-full flex flex-col items-center gap-12">
           {logoImg && (
-            <div className="relative w-24 h-24">
+            <div className="relative w-28 h-28">
               <Image
                 src={logoImg.imageUrl}
                 alt="Montalcino Society Logo"
@@ -220,4 +216,3 @@ export default function LandingPage() {
     </div>
   );
 }
-
