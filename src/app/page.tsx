@@ -1,18 +1,33 @@
 
 "use client";
 
-import React from 'react';
+import React, { useRef } from 'react';
 import Image from 'next/image';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { ArrowRight, Star, ShieldCheck, Truck } from 'lucide-react';
+import { motion, useScroll, useTransform } from 'framer-motion';
 
 export default function LandingPage() {
   const heroImg = PlaceHolderImages.find(img => img.id === 'hero-perfume');
   const logoImg = PlaceHolderImages.find(img => img.id === 'logo-montalcino');
   const collectionImg = PlaceHolderImages.find(img => img.id === 'perfume-collection');
   const invitationImg = PlaceHolderImages.find(img => img.id === 'invitation-envelope');
+
+  // Refs para animação de scroll
+  const invitationSectionRef = useRef<HTMLElement>(null);
+  
+  // Lógica de scroll para o convite
+  const { scrollYProgress } = useScroll({
+    target: invitationSectionRef,
+    offset: ["start end", "end start"]
+  });
+
+  // Transformações baseadas no scroll
+  const scale = useTransform(scrollYProgress, [0.2, 0.5], [0.8, 1.4]);
+  const opacity = useTransform(scrollYProgress, [0.5, 0.8], [1, 0]);
+  const blur = useTransform(scrollYProgress, [0.5, 0.8], ["blur(0px)", "blur(10px)"]);
 
   return (
     <div className="flex flex-col min-h-screen text-off-white selection:bg-aged-gold selection:text-forest-green overflow-x-hidden">
@@ -37,9 +52,9 @@ export default function LandingPage() {
         {/* Bloco de Conteúdo Único e Centralizado */}
         <div className="relative z-10 max-w-5xl w-full text-center flex flex-col items-center justify-center">
           
-          {/* Logo Centralizada e Ajustada - Mais discreta e elegante */}
+          {/* Logo Centralizada */}
           {logoImg && (
-            <div className="relative w-36 h-36 md:w-44 md:h-44 mb-8 animate-fade-in-up">
+            <div className="relative w-32 h-32 md:w-36 md:h-36 mb-6 animate-fade-in-up">
               <Image
                 src={logoImg.imageUrl}
                 alt="Montalcino Society Logo"
@@ -75,17 +90,25 @@ export default function LandingPage() {
         </div>
       </section>
 
-      {/* Seção 02 - Convite Aristocrata */}
-      <section className="relative py-24 md:py-32 px-6 bg-black flex flex-col items-center text-center">
-        <div className="max-w-4xl w-full flex flex-col items-center">
-          <h2 className="font-headline text-2xl md:text-4xl font-light text-white/90 uppercase tracking-[4px] mb-4">
-            CONVITE: SEJA UM ARISTOCRATA
-          </h2>
-          <p className="text-sm md:text-base text-white/40 font-light tracking-wide mb-12">
-            Um convite exclusivo para membros exclusivos
-          </p>
+      {/* Seção 02 - Convite Aristocrata com Animação de Scroll */}
+      <section 
+        ref={invitationSectionRef}
+        className="relative h-[150vh] bg-black flex flex-col items-center"
+      >
+        <div className="sticky top-0 h-screen w-full flex flex-col items-center justify-center px-6 overflow-hidden">
+          <div className="max-w-4xl w-full flex flex-col items-center text-center z-20">
+            <h2 className="font-headline text-2xl md:text-4xl font-light text-white/90 uppercase tracking-[4px] mb-4">
+              CONVITE: SEJA UM ARISTOCRATA
+            </h2>
+            <p className="text-sm md:text-base text-white/40 font-light tracking-wide mb-12">
+              Um convite exclusivo para membros selecionados
+            </p>
+          </div>
           
-          <div className="relative w-full max-w-3xl aspect-[16/9] md:aspect-[1.8/1] overflow-hidden">
+          <motion.div 
+            style={{ scale, opacity, filter: blur }}
+            className="relative w-full max-w-3xl aspect-[16/9] md:aspect-[1.8/1] z-10"
+          >
             {invitationImg && (
               <Image
                 src={invitationImg.imageUrl}
@@ -95,12 +118,12 @@ export default function LandingPage() {
                 data-ai-hint="luxury invitation"
               />
             )}
-          </div>
+          </motion.div>
         </div>
       </section>
 
       {/* O Problema */}
-      <section className="py-28 md:py-40 px-6 bg-off-white text-forest-green flex items-center justify-center">
+      <section className="relative z-20 py-28 md:py-40 px-6 bg-off-white text-forest-green flex items-center justify-center shadow-[0_-20px_50px_rgba(0,0,0,0.5)]">
         <div className="max-w-4xl w-full text-center">
           <h2 className="font-headline text-3xl md:text-6xl font-light mb-10 tracking-tight leading-tight">
             Pare de comprar perfumes às cegas.
