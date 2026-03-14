@@ -5,7 +5,7 @@ import React, { useRef } from 'react';
 import Image from 'next/image';
 import { Button } from '@/components/ui/button';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
-import { Star, ShieldCheck, Truck, Crown, Gem } from 'lucide-react';
+import { Star, ShieldCheck, Truck, Crown, Gem, AlertCircle } from 'lucide-react';
 import { motion, useScroll, useTransform } from 'framer-motion';
 
 export default function LandingPage() {
@@ -24,12 +24,12 @@ export default function LandingPage() {
   });
 
   // Transformações para o Envelope (Zoom scrubbing)
-  const scale = useTransform(scrollYProgress, [0, 0.9], [1, 15]);
-  const opacity = useTransform(scrollYProgress, [0.8, 0.98], [1, 0]);
-  const blur = useTransform(scrollYProgress, [0.85, 1], ["blur(0px)", "blur(20px)"]);
+  const scale = useTransform(scrollYProgress, [0, 0.9], [1, 20]);
+  const opacity = useTransform(scrollYProgress, [0.8, 0.95], [1, 0]);
+  const blur = useTransform(scrollYProgress, [0.8, 1], ["blur(0px)", "blur(20px)"]);
   
   // Transição de fundo do preto para o branco
-  const sectionBg = useTransform(scrollYProgress, [0.8, 1], ["#000000", "#FFFFFF"]);
+  const sectionBg = useTransform(scrollYProgress, [0.8, 0.98], ["#000000", "#FFFFFF"]);
 
   return (
     <div className="flex flex-col min-h-screen text-off-white selection:bg-aged-gold selection:text-forest-green overflow-x-hidden bg-forest-green">
@@ -97,7 +97,7 @@ export default function LandingPage() {
         >
           
           {/* Headline Estática no Topo */}
-          <div className="text-center z-20 pointer-events-none absolute top-[20%]">
+          <div className="text-center z-20 pointer-events-none absolute top-[15%]">
             <h2 className="font-headline text-base md:text-lg font-light text-[#F5F5F0] uppercase tracking-[12px] mb-4">
               CONVITE: SEJA UM ARISTOCRATA
             </h2>
@@ -109,7 +109,7 @@ export default function LandingPage() {
           {/* Envelope com Zoom */}
           <motion.div 
             style={{ scale, opacity, filter: blur }}
-            className="relative w-full max-w-3xl z-10 origin-center flex items-center justify-center overflow-visible translate-y-[25vh]"
+            className="relative w-full max-w-3xl z-10 origin-center flex items-center justify-center overflow-visible translate-y-[15vh]"
           >
             {invitationImg && (
               <Image
@@ -150,7 +150,7 @@ export default function LandingPage() {
 
           <div className="flex items-center gap-2 mb-14">
             <span className="text-aged-gold text-2xl font-bold self-start mt-6 tracking-tighter">R$</span>
-            <span className="text-aged-gold text-7xl md:text-[10rem] font-black tracking-tighter leading-none">INDEFINIDO</span>
+            <span className="text-aged-gold text-7xl md:text-[10rem] font-black tracking-tighter leading-none uppercase">INDEFINIDO</span>
           </div>
 
           <div className="relative inline-flex items-center group">
@@ -239,6 +239,77 @@ export default function LandingPage() {
             >
               Aceitar Convite
             </Button>
+          </div>
+        </div>
+      </section>
+
+      {/* Seção 06 - Garantia e Decisão Final (Estilo Referência Anexa) */}
+      <section className="bg-black py-32 px-6 flex flex-col items-center justify-center overflow-hidden">
+        <div className="max-w-4xl w-full flex flex-col items-center">
+          
+          {/* Bloco de Garantia */}
+          <div className="flex flex-col md:flex-row items-center gap-10 md:gap-16 mb-32 w-full justify-center">
+            {/* Badge de Garantia */}
+            <div className="relative w-48 h-48 md:w-56 md:h-56 flex items-center justify-center">
+              <div className="absolute inset-0 border-[1px] border-aged-gold/30 rounded-full animate-pulse"></div>
+              <div className="absolute inset-4 border-[1px] border-aged-gold/20 rounded-full rotate-45"></div>
+              <div className="relative z-10 flex flex-col items-center justify-center bg-forest-green/20 backdrop-blur-sm w-full h-full rounded-full border border-aged-gold/40 shadow-[0_0_40px_rgba(197,168,105,0.1)]">
+                <span className="text-7xl md:text-8xl font-black text-white leading-none tracking-tighter">7</span>
+                <span className="text-xs md:text-sm font-headline font-light text-aged-gold tracking-[4px] uppercase mt-2">Dias</span>
+              </div>
+              {/* Pontos Orbitais */}
+              <div className="absolute -top-2 left-1/2 -translate-x-1/2 w-2 h-2 bg-aged-gold rounded-full shadow-[0_0_10px_rgba(197,168,105,1)]"></div>
+              <div className="absolute -bottom-2 left-1/2 -translate-x-1/2 w-2 h-2 bg-aged-gold rounded-full opacity-50"></div>
+            </div>
+
+            {/* Texto de Garantia */}
+            <div className="text-center md:text-left max-w-md">
+              <h3 className="font-headline text-2xl md:text-4xl font-bold text-white mb-4 leading-tight">
+                E sim: Você tem 7 dias de garantia incondicional.
+              </h3>
+              <p className="text-white/40 text-sm md:text-base font-light tracking-wide leading-relaxed">
+                Se entrar e achar que não é para você, o reembolso é total. Sem perguntas, sem burocracia.
+              </p>
+            </div>
+          </div>
+
+          {/* Bloco de Duas Escolhas */}
+          <div className="relative w-full p-[1px] rounded-[32px] overflow-hidden group">
+            {/* Gradiente de Borda (Glow) */}
+            <div className="absolute inset-0 bg-gradient-to-br from-aged-gold/40 via-transparent to-aged-gold/40"></div>
+            
+            <div className="relative bg-[#050505] rounded-[31px] p-10 md:p-20 flex flex-col items-center text-center">
+              <h4 className="font-headline text-2xl md:text-5xl font-black text-white mb-10 tracking-tight leading-tight uppercase">
+                VOCÊ CHEGOU ATÉ AQUI. <br />
+                <span className="text-aged-gold">AGORA TEM DUAS ESCOLHAS.</span>
+              </h4>
+
+              <div className="w-16 h-[1px] bg-aged-gold/30 mb-10"></div>
+
+              <p className="text-white/60 text-base md:text-xl font-light leading-relaxed mb-6 max-w-2xl">
+                Fechar essa página e voltar para o feed de promessas fáceis e perfumes genéricos.
+              </p>
+              
+              <p className="text-white font-medium text-lg md:text-2xl leading-relaxed mb-16 max-w-2xl italic font-playfair">
+                Ou entrar na única sociedade que realmente transforma sua presença e seu repertório olfativo.
+              </p>
+
+              <div className="relative inline-flex items-center group">
+                <div className="absolute -left-14 z-10 w-28 h-28 transition-transform duration-500 group-hover:scale-110 drop-shadow-2xl pointer-events-none">
+                   <Image
+                    src="https://files.catbox.moe/594962.png"
+                    alt="Selo de Cera"
+                    fill
+                    className="object-contain"
+                  />
+                </div>
+                <Button 
+                  className="relative h-20 pl-16 pr-14 bg-white hover:bg-off-white text-black sharp-button font-playfair italic text-2xl transition-all duration-300 shadow-[0_0_40px_rgba(255,255,255,0.1)]"
+                >
+                  Aceitar Convite
+                </Button>
+              </div>
+            </div>
           </div>
         </div>
       </section>
