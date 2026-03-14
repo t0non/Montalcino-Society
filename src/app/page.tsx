@@ -50,7 +50,7 @@ export default function LandingPage() {
 
         <div className="relative z-10 w-full flex flex-col items-center justify-center max-w-5xl mx-auto text-center">
           {logoImg && (
-            <div className="relative w-32 h-32 mb-6 animate-fade-in-up">
+            <div className="relative w-24 h-24 mb-4 animate-fade-in-up">
               <Image
                 src={logoImg.imageUrl}
                 alt="Montalcino Society Logo"
@@ -89,9 +89,9 @@ export default function LandingPage() {
           
           <motion.div 
             style={{ scale, opacity, filter: blur }}
-            className="relative flex flex-col items-center w-full max-w-4xl z-10 origin-center pt-24"
+            className="relative flex flex-col items-center w-full max-w-4xl z-10 origin-center pt-64"
           >
-            {/* Texto posicionado com margem superior para evitar cortes e mb-12 para aproximar do envelope */}
+            {/* Texto posicionado com margem superior maior para ficar mais embaixo e evitar cortes */}
             <div className="text-center mb-12 pointer-events-none">
               <h2 className="font-headline text-2xl md:text-5xl font-light text-white/90 uppercase tracking-[12px] mb-8">
                 CONVITE: SEJA UM ARISTOCRATA
