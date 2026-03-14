@@ -202,7 +202,56 @@ export default function LandingPage() {
         </div>
       </section>
 
-      {/* Seção 05 - Requisição de Entrada (Estilo Imagem Anexa) */}
+      {/* Seção 05 - Ruptura com a Perfumaria Comercial (Estilo Referência Anexa) */}
+      <section className="relative bg-black py-40 px-6 overflow-hidden flex flex-col items-center justify-center text-center">
+        {/* Grid Background Effect */}
+        <div className="absolute inset-0 z-0 pointer-events-none opacity-20"
+          style={{
+            backgroundImage: `radial-gradient(circle, rgba(197,168,105,0.15) 1px, transparent 1px)`,
+            backgroundSize: '40px 40px'
+          }}>
+        </div>
+        
+        {/* Subtle Particle Effect */}
+        <div className="absolute inset-0 z-0 pointer-events-none overflow-hidden">
+          {Array.from({ length: 40 }).map((_, i) => (
+            <div 
+              key={i} 
+              className="absolute bg-white rounded-full opacity-20"
+              style={{
+                width: Math.random() * 2 + 'px',
+                height: Math.random() * 2 + 'px',
+                top: Math.random() * 100 + '%',
+                left: Math.random() * 100 + '%',
+                filter: 'blur(1px)'
+              }}
+            ></div>
+          ))}
+        </div>
+
+        <div className="relative z-10 max-w-5xl w-full flex flex-col items-center">
+          <h2 className="font-headline text-white text-3xl md:text-5xl font-bold tracking-tight mb-12 max-w-4xl leading-tight">
+            A Montalcino nasceu para romper com o óbvio que virou a perfumaria comercial.
+          </h2>
+
+          <div className="flex flex-col gap-8 text-white/70 text-base md:text-xl font-light leading-relaxed max-w-3xl">
+            <p>
+              Fragrâncias genéricas. Marketing de shopping. E uma multidão que usa o mesmo cheiro sem nunca expressar sua verdadeira identidade.
+            </p>
+            <p>
+              Enquanto isso, nós criamos o oposto. Uma curadoria implacável focada em exclusividade e raridade. Onde só entra quem busca assinar sua presença com autoridade real.
+            </p>
+            <p>
+              Aqui além do acesso ao acervo, você recebe o <span className="text-white font-medium italic">Método de Escalonamento Olfativo</span>. Com ele, você vai descobrir notas que dominam ambientes e como criar camadas de fragrâncias que te tornam inesquecível.
+            </p>
+            <p className="text-white font-medium mt-4">
+              Entrando na Society você tem acesso total para testar por 7 dias.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* Seção 06 - Requisição de Entrada (Estilo Imagem Anexa) */}
       <section className="relative bg-black py-40 px-6 overflow-hidden flex flex-col items-center justify-center text-center">
         {/* Watermark Background */}
         <div className="absolute inset-0 opacity-[0.03] select-none pointer-events-none flex flex-wrap gap-16 justify-center items-center rotate-[-12deg] scale-150">
@@ -243,7 +292,7 @@ export default function LandingPage() {
         </div>
       </section>
 
-      {/* Seção 06 - Garantia e Decisão Final (Estilo Referência Anexa) */}
+      {/* Seção 07 - Garantia e Decisão Final (Estilo Referência Anexa) */}
       <section className="bg-black py-32 px-6 flex flex-col items-center justify-center overflow-hidden">
         <div className="max-w-4xl w-full flex flex-col items-center">
           
