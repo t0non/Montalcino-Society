@@ -24,7 +24,7 @@ export default function LandingPage() {
   });
 
   // Transformações para o efeito de "zoom imersivo"
-  // Ajustamos os ranges para o conteúdo aparecer por mais tempo e crescer de forma orgânica
+  // O scale cresce de 1 a 5, a opacidade diminui no final e o blur aumenta
   const scale = useTransform(scrollYProgress, [0, 0.85], [1, 5]);
   const opacity = useTransform(scrollYProgress, [0.7, 0.95], [1, 0]);
   const blur = useTransform(scrollYProgress, [0.75, 0.95], ["blur(0px)", "blur(20px)"]);
@@ -89,10 +89,10 @@ export default function LandingPage() {
           
           <motion.div 
             style={{ scale, opacity, filter: blur }}
-            className="relative flex flex-col items-center w-full max-w-4xl z-10 origin-center"
+            className="relative flex flex-col items-center w-full max-w-4xl z-10 origin-center pt-24"
           >
-            {/* Texto posicionado ACIMA do convite */}
-            <div className="text-center mb-16 pointer-events-none">
+            {/* Texto posicionado com margem superior para evitar cortes e mb-12 para aproximar do envelope */}
+            <div className="text-center mb-12 pointer-events-none">
               <h2 className="font-headline text-2xl md:text-5xl font-light text-white/90 uppercase tracking-[12px] mb-8">
                 CONVITE: SEJA UM ARISTOCRATA
               </h2>
