@@ -21,6 +21,7 @@ export default function LandingPage() {
   }, []);
 
   const heroImg = PlaceHolderImages.find(img => img.id === 'hero-perfume');
+  const logoImg = PlaceHolderImages.find(img => img.id === 'logo-montalcino');
 
   return (
     <div className="flex flex-col min-h-screen text-off-white selection:bg-aged-gold selection:text-forest-green overflow-x-hidden">
@@ -28,18 +29,21 @@ export default function LandingPage() {
       {/* 1. Header */}
       <header className={cn(
         "fixed top-0 left-0 right-0 z-50 transition-all duration-500 py-4 px-6 md:px-12 flex items-center justify-between",
-        scrolled ? "luxury-blur-header border-b border-white/5 py-3" : "bg-transparent"
+        scrolled ? "luxury-blur-header border-b border-white/5 py-2" : "bg-transparent"
       )}>
         <div className="flex-1 hidden md:block"></div>
         <div className="flex items-center gap-3 group cursor-pointer">
-          <div className="w-10 h-10 rounded-full border border-aged-gold flex items-center justify-center bg-forest-green/50">
-            <svg viewBox="0 0 24 24" fill="none" className="w-6 h-6 text-aged-gold" stroke="currentColor" strokeWidth="1.5">
-              <path d="M12 2L9 7L4 9L9 11L12 16L15 11L20 9L15 7L12 2Z" fill="currentColor" fillOpacity="0.2" />
-              <circle cx="12" cy="12" r="2" fill="currentColor" />
-              <path d="M12 14C13.1046 14 14 13.1046 14 12C14 10.8954 13.1046 10 12 10C10.8954 10 10 10.8954 10 12C10 13.1046 10.8954 14 12 14Z" stroke="currentColor" />
-              <path d="M7 7L10 10M14 10L17 7M10 14L7 17M17 17L14 14" stroke="currentColor" />
-            </svg>
-          </div>
+          {logoImg && (
+            <div className="relative w-12 h-12 transition-transform duration-500 group-hover:scale-110">
+              <Image
+                src={logoImg.imageUrl}
+                alt="Montalcino Society Logo"
+                fill
+                className="object-contain"
+                data-ai-hint="gold bee logo"
+              />
+            </div>
+          )}
           <span className="font-headline tracking-[2px] text-xs font-semibold uppercase hidden sm:block">
             MONTALCINO SOCIETY <span className="text-aged-gold/70">— Members' Club</span>
           </span>
@@ -161,11 +165,17 @@ export default function LandingPage() {
         <div className="max-w-6xl w-full flex flex-col md:flex-row items-center justify-between gap-12">
           <div className="flex flex-col items-center md:items-start gap-4">
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-full border border-aged-gold flex items-center justify-center bg-forest-green">
-                <svg viewBox="0 0 24 24" fill="none" className="w-5 h-5 text-aged-gold" stroke="currentColor">
-                  <path d="M12 2L9 7L4 9L9 11L12 16L15 11L20 9L15 7L12 2Z" fill="currentColor" fillOpacity="0.2" />
-                </svg>
-              </div>
+              {logoImg && (
+                <div className="relative w-8 h-8">
+                  <Image
+                    src={logoImg.imageUrl}
+                    alt="Montalcino Society Logo"
+                    fill
+                    className="object-contain opacity-80"
+                    data-ai-hint="gold bee logo"
+                  />
+                </div>
+              )}
               <span className="font-headline tracking-[2px] text-xs font-semibold uppercase">
                 MONTALCINO SOCIETY
               </span>
