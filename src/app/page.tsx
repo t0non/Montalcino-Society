@@ -34,11 +34,11 @@ export default function LandingPage() {
         </div>
 
         {/* Bloco de Conteúdo Único e Centralizado */}
-        <div className="relative z-10 max-w-5xl w-full text-center flex flex-col items-center justify-center">
+        <div className="relative z-10 max-w-5xl w-full text-center flex flex-col items-center justify-center -mt-10">
           
-          {/* Logo Centralizada */}
+          {/* Logo Centralizada e Ajustada */}
           {logoImg && (
-            <div className="relative w-32 h-32 md:w-40 md:h-40 mb-10 animate-fade-in-up">
+            <div className="relative w-32 h-32 md:w-40 md:h-40 mb-6 animate-fade-in-up">
               <Image
                 src={logoImg.imageUrl}
                 alt="Montalcino Society Logo"
