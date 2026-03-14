@@ -24,7 +24,6 @@ export default function LandingPage() {
   });
 
   // Transformações para o Envelope (Zoom scrubbing)
-  // Aumentamos a escala e garantimos que o container não corte a imagem
   const scale = useTransform(scrollYProgress, [0, 0.85], [1, 15]);
   const opacity = useTransform(scrollYProgress, [0.75, 0.95], [1, 0]);
   const blur = useTransform(scrollYProgress, [0.8, 1], ["blur(0px)", "blur(40px)"]);
@@ -119,31 +118,31 @@ export default function LandingPage() {
         </div>
       </section>
 
-      {/* Seção de Oferta - Aristocrata Club Style */}
-      <section className="relative bg-[#F5F5F0] py-24 md:py-32 px-6 flex flex-col items-center justify-center text-center overflow-hidden border-t border-black/5 z-40">
+      {/* Seção 03 - Oferta Dourada - Aristocrata Club Style */}
+      <section className="relative bg-aged-gold py-24 md:py-32 px-6 flex flex-col items-center justify-center text-center overflow-hidden z-40">
         <div className="max-w-4xl w-full flex flex-col items-center">
           {logoImg && (
-            <div className="relative w-32 h-16 mb-8 opacity-40 grayscale">
+            <div className="relative w-32 h-16 mb-8 opacity-40 grayscale brightness-0">
               <Image
                 src={logoImg.imageUrl}
-                alt="Aristocrata Club Logo"
+                alt="Montalcino Logo"
                 fill
                 className="object-contain"
               />
             </div>
           )}
 
-          <h2 className="font-headline text-[#8C4F29] text-xl md:text-3xl font-light tracking-[4px] uppercase mb-4 leading-tight max-w-2xl">
+          <h2 className="font-headline text-forest-green text-xl md:text-3xl font-light tracking-[4px] uppercase mb-4 leading-tight max-w-2xl">
             A MAIOR SOCIEDADE DE ALTA PERFUMARIA DO BRASIL
           </h2>
 
-          <p className="text-[10px] md:text-xs text-[#8C4F29]/70 uppercase tracking-[2px] mb-4 italic">
+          <p className="text-[10px] md:text-xs text-forest-green/70 uppercase tracking-[2px] mb-4 italic">
             Alguns terão essa assinatura na pele. A maioria só vai imaginar.
           </p>
 
           <div className="flex items-center gap-2 mb-10">
-            <span className="text-[#8C4F29] text-xl font-bold self-start mt-4 tracking-tighter">R$</span>
-            <span className="text-[#8C4F29] text-6xl md:text-9xl font-black tracking-tighter">INDEFINIDO</span>
+            <span className="text-forest-green text-xl font-bold self-start mt-4 tracking-tighter">R$</span>
+            <span className="text-forest-green text-6xl md:text-9xl font-black tracking-tighter">INDEFINIDO</span>
           </div>
 
           <div className="relative inline-flex items-center group">
@@ -156,20 +155,20 @@ export default function LandingPage() {
               />
             </div>
             <Button 
-              className="relative h-16 pl-14 pr-12 bg-[#8C4F29] hover:bg-[#6d3e20] text-off-white sharp-button font-bold text-sm tracking-[2px] uppercase transition-all duration-300 shadow-2xl"
+              className="relative h-16 pl-14 pr-12 bg-forest-green hover:bg-[#2a3a2f] text-off-white sharp-button font-bold text-sm tracking-[2px] uppercase transition-all duration-300 shadow-2xl"
             >
               Aceitar Convite
             </Button>
           </div>
 
-          <p className="mt-8 font-headline text-[#8C4F29] text-xs md:text-sm tracking-[6px] uppercase font-light opacity-60">
+          <p className="mt-8 font-headline text-forest-green text-xs md:text-sm tracking-[6px] uppercase font-light opacity-60">
             ACESSO VITALÍCIO AO ACERVO
           </p>
         </div>
       </section>
 
       {/* O Problema */}
-      <section className="relative z-20 py-28 md:py-40 px-6 bg-off-white text-forest-green flex items-center justify-center border-t border-[#8C4F29]/10">
+      <section className="relative z-20 py-28 md:py-40 px-6 bg-off-white text-forest-green flex items-center justify-center border-t border-forest-green/10">
         <div className="max-w-4xl w-full text-center">
           <h2 className="font-headline text-3xl md:text-6xl font-light mb-10 tracking-tight leading-tight">
             Pare de comprar perfumes às cegas.
