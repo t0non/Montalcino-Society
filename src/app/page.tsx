@@ -24,7 +24,7 @@ export default function LandingPage() {
   });
 
   // Transformações para o efeito de "zoom imersivo" apenas na imagem
-  const scale = useTransform(scrollYProgress, [0, 0.85], [1, 5]);
+  const scale = useTransform(scrollYProgress, [0, 0.85], [1, 5.5]);
   // Opacidade e Blur aplicados ao grupo para a transição de seção
   const opacity = useTransform(scrollYProgress, [0.7, 0.95], [1, 0]);
   const blur = useTransform(scrollYProgress, [0.75, 0.95], ["blur(0px)", "blur(20px)"]);
@@ -50,7 +50,7 @@ export default function LandingPage() {
 
         <div className="relative z-10 w-full flex flex-col items-center justify-center max-w-5xl mx-auto text-center">
           {logoImg && (
-            <div className="relative w-20 h-20 mb-6 animate-fade-in-up">
+            <div className="relative w-16 h-16 mb-4 animate-fade-in-up">
               <Image
                 src={logoImg.imageUrl}
                 alt="Montalcino Society Logo"
@@ -62,12 +62,12 @@ export default function LandingPage() {
           )}
 
           <div className="flex flex-col items-center max-w-4xl">
-            <h1 className="animate-fade-in-up animate-delay-1 font-headline text-4xl md:text-7xl font-light mb-8 leading-[1.1] tracking-tight text-off-white">
+            <h1 className="animate-fade-in-up animate-delay-1 font-headline text-4xl md:text-7xl font-light mb-6 leading-[1.1] tracking-tight text-off-white">
               Não use apenas um perfume. <br />
               <span className="italic font-normal">Deixe uma marca.</span>
             </h1>
             
-            <p className="animate-fade-in-up animate-delay-2 text-sm md:text-base text-off-white/60 uppercase tracking-[4px] mb-12 max-w-2xl">
+            <p className="animate-fade-in-up animate-delay-2 text-[10px] md:text-xs text-off-white/60 uppercase tracking-[4px] mb-10 max-w-2xl">
               CURADORIA EXCLUSIVA DE ALTA PERFUMARIA MUNDIAL
             </p>
             
@@ -80,7 +80,7 @@ export default function LandingPage() {
         </div>
       </section>
 
-      {/* Seção 02 - Convite Aristocrata (Igual à referência) */}
+      {/* Seção 02 - Convite Aristocrata */}
       <section 
         ref={invitationSectionRef}
         className="relative h-[600vh] bg-black"
@@ -89,14 +89,14 @@ export default function LandingPage() {
           
           <motion.div 
             style={{ opacity, filter: blur }}
-            className="relative flex flex-col items-center w-full max-w-4xl z-10 origin-center pt-32"
+            className="relative flex flex-col items-center w-full max-w-4xl z-10 origin-center pt-64 md:pt-80"
           >
-            {/* Texto Estático: Exatamente como na imagem de referência */}
-            <div className="text-center mb-12 pointer-events-none">
-              <h2 className="font-headline text-2xl md:text-4xl lg:text-5xl font-light text-white/80 uppercase tracking-[6px] md:tracking-[10px] mb-4">
+            {/* Texto Estático: Menor e posicionado mais embaixo */}
+            <div className="text-center mb-10 pointer-events-none">
+              <h2 className="font-headline text-lg md:text-2xl lg:text-3xl font-light text-white/80 uppercase tracking-[6px] md:tracking-[12px] mb-3">
                 CONVITE: SEJA UM ARISTOCRATA
               </h2>
-              <p className="text-sm md:text-lg text-white/40 font-light tracking-wide">
+              <p className="text-[10px] md:text-sm text-white/30 font-light tracking-[3px] uppercase">
                 Um convite exclusivo para membros exclusivos
               </p>
             </div>
@@ -104,7 +104,7 @@ export default function LandingPage() {
             {/* Imagem do Convite: Único elemento que escala (Zoom) */}
             <motion.div 
               style={{ scale }}
-              className="relative w-full max-w-3xl aspect-[1.4/1] origin-center"
+              className="relative w-full max-w-2xl aspect-[1.4/1] origin-center"
             >
               {invitationImg && (
                 <Image
