@@ -30,6 +30,12 @@
       "description": "Luxury aristocrat invitation envelope with red wax seal",
       "imageUrl": "https://files.catbox.moe/fodsuw.png",
       "imageHint": "luxury invitation"
+    },
+    {
+      "id": "guarantee-seal",
+      "description": "Official 7 Days Guarantee Gold Seal",
+      "imageUrl": "https://files.catbox.moe/582e98.png",
+      "imageHint": "gold guarantee"
     }
   ]
 }
