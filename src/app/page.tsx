@@ -154,9 +154,9 @@ export default function LandingPage() {
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-1">
             {[
-              { name: "Santal 33", brand: "Le Labo", type: "Cult Classic" },
-              { name: "Oud Wood", brand: "Tom Ford", type: "Private Blend" },
-              { name: "Baccarat 540", brand: "MFK", type: "Extrait" }
+              { name: "Santal 33", brand: "Le Labo", nickname: "O Culto" },
+              { name: "Oud Wood", brand: "Tom Ford", nickname: "O Poder" },
+              { name: "Baccarat 540", brand: "MFK", nickname: "Ouro Líquido" }
             ].map((perfume, idx) => (
               <div key={idx} className="group relative aspect-[3/4] overflow-hidden bg-forest-green flex flex-col justify-end p-10 border border-white/5 transition-colors duration-500 hover:bg-[#2a3a2f]">
                 <div className="absolute inset-0 opacity-20 group-hover:opacity-40 transition-opacity duration-700 pointer-events-none">
@@ -172,7 +172,7 @@ export default function LandingPage() {
                 <div className="relative z-10 translate-y-2 group-hover:translate-y-0 transition-transform duration-500">
                   <span className="text-aged-gold text-[9px] uppercase tracking-[3px] font-bold mb-2 block">{perfume.brand}</span>
                   <h3 className="font-headline text-2xl font-light mb-1 uppercase tracking-widest">{perfume.name}</h3>
-                  <p className="text-off-white/30 text-[10px] uppercase tracking-widest mb-8">{perfume.type}</p>
+                  <p className="text-off-white/30 text-[10px] uppercase tracking-widest mb-8">{perfume.nickname}</p>
                 </div>
               </div>
             ))}
