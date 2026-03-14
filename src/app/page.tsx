@@ -1,25 +1,15 @@
 
 "use client";
 
-import React, { useEffect, useState } from 'react';
+import React from 'react';
 import Image from 'next/image';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
-import { LogIn, ArrowRight, Star, ShieldCheck, Truck } from 'lucide-react';
+import { ArrowRight, Star, ShieldCheck, Truck } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
 export default function LandingPage() {
-  const [scrolled, setScrolled] = useState(false);
-
-  useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 50);
-    };
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
-
   const heroImg = PlaceHolderImages.find(img => img.id === 'hero-perfume');
   const logoImg = PlaceHolderImages.find(img => img.id === 'logo-montalcino');
   const collectionImg = PlaceHolderImages.find(img => img.id === 'perfume-collection');
@@ -27,18 +17,11 @@ export default function LandingPage() {
   return (
     <div className="flex flex-col min-h-screen text-off-white selection:bg-aged-gold selection:text-forest-green overflow-x-hidden">
       
-      {/* 1. Header */}
-      <header className={cn(
-        "fixed top-0 left-0 right-0 z-50 transition-all duration-500 py-6 px-6 md:px-12 flex items-center justify-between",
-        scrolled ? "luxury-blur-header border-b border-white/5 py-4" : "bg-transparent"
-      )}>
-        <div className="flex-1 hidden md:block"></div>
-        <div className="flex flex-col items-center group cursor-pointer">
+      {/* 1. Header (Static and Centralized) */}
+      <header className="relative w-full py-12 px-6 flex items-center justify-center bg-forest-green">
+        <div className="flex flex-col items-center">
           {logoImg && (
-            <div className={cn(
-              "relative transition-all duration-700 group-hover:scale-105",
-              scrolled ? "w-24 h-24" : "w-48 h-48"
-            )}>
+            <div className="relative w-56 h-56 md:w-64 md:h-64">
               <Image
                 src={logoImg.imageUrl}
                 alt="Montalcino Society Logo"
@@ -49,15 +32,10 @@ export default function LandingPage() {
             </div>
           )}
         </div>
-        <div className="flex-1 flex justify-end">
-          <Button variant="outline" size="sm" className="sharp-button text-xs font-bold border-aged-gold/50 text-aged-gold hover:bg-aged-gold hover:text-forest-green transition-all duration-300">
-            ENTRAR
-          </Button>
-        </div>
       </header>
 
       {/* 2. Hero Section */}
-      <section className="relative min-h-screen flex flex-col items-center justify-center pt-48 pb-12 px-6 overflow-hidden bg-forest-green">
+      <section className="relative min-h-[70vh] flex flex-col items-center justify-center pb-24 px-6 overflow-hidden bg-forest-green">
         <div className="absolute inset-0 z-0 opacity-20 pointer-events-none">
           {heroImg && (
             <Image
@@ -88,10 +66,6 @@ export default function LandingPage() {
               * Vagas limitadas para novos membros este mês.
             </span>
           </div>
-        </div>
-
-        <div className="absolute bottom-12 left-1/2 -translate-x-1/2 animate-bounce opacity-30">
-          <div className="w-[1px] h-12 bg-aged-gold"></div>
         </div>
       </section>
 
