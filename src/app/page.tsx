@@ -5,7 +5,7 @@ import React, { useRef } from 'react';
 import Image from 'next/image';
 import { Button } from '@/components/ui/button';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
-import { Star, ShieldCheck, Truck } from 'lucide-react';
+import { Star, ShieldCheck, Truck, Crown, Gem } from 'lucide-react';
 import { motion, useScroll, useTransform } from 'framer-motion';
 
 export default function LandingPage() {
@@ -17,19 +17,18 @@ export default function LandingPage() {
   // Ref para a seção de animação do convite (Scroll Pinning)
   const invitationSectionRef = useRef<HTMLElement>(null);
   
-  // Captura o progresso do scroll na seção (Pinning de 250vh para evitar vácuo)
+  // Captura o progresso do scroll na seção (Pinning de 250vh)
   const { scrollYProgress } = useScroll({
     target: invitationSectionRef,
     offset: ["start start", "end end"]
   });
 
   // Transformações para o Envelope (Zoom scrubbing)
-  // O envelope cresce e preenche a tela, sumindo suavemente no final
   const scale = useTransform(scrollYProgress, [0, 0.9], [1, 15]);
   const opacity = useTransform(scrollYProgress, [0.8, 0.98], [1, 0]);
   const blur = useTransform(scrollYProgress, [0.85, 1], ["blur(0px)", "blur(20px)"]);
   
-  // Transição de fundo do preto para o branco (Seamless Transition)
+  // Transição de fundo do preto para o branco
   const sectionBg = useTransform(scrollYProgress, [0.8, 1], ["#000000", "#FFFFFF"]);
 
   return (
@@ -97,7 +96,7 @@ export default function LandingPage() {
           className="sticky top-0 h-screen w-full flex flex-col items-center justify-center overflow-hidden"
         >
           
-          {/* Headline Estática (Camada Superior) */}
+          {/* Headline Estática */}
           <div className="text-center z-20 pointer-events-none absolute top-[20%]">
             <h2 className="font-headline text-base md:text-lg font-light text-[#F5F5F0] uppercase tracking-[12px] mb-4">
               CONVITE: SEJA UM ARISTOCRATA
@@ -107,10 +106,10 @@ export default function LandingPage() {
             </p>
           </div>
 
-          {/* Envelope com Zoom (Camada de Fundo) */}
+          {/* Envelope com Zoom */}
           <motion.div 
             style={{ scale, opacity, filter: blur }}
-            className="relative w-full max-w-3xl z-10 origin-center flex items-center justify-center"
+            className="relative w-full max-w-3xl z-10 origin-center flex items-center justify-center overflow-visible"
           >
             {invitationImg && (
               <Image
@@ -127,7 +126,7 @@ export default function LandingPage() {
         </motion.div>
       </section>
 
-      {/* Seção 03 - Oferta - Estilo White & Gold (O ponto alto da página) */}
+      {/* Seção 03 - Oferta - Estilo White & Gold */}
       <section className="relative bg-white py-32 md:py-48 px-6 flex flex-col items-center justify-center text-center overflow-hidden z-40">
         <div className="max-w-4xl w-full flex flex-col items-center">
           {logoImg && (
@@ -155,7 +154,6 @@ export default function LandingPage() {
           </div>
 
           <div className="relative inline-flex items-center group">
-            {/* Selo de Cera Oficial (Destaque tátil) */}
             <div className="absolute -left-14 z-10 w-28 h-28 transition-transform duration-500 group-hover:scale-110 drop-shadow-2xl pointer-events-none">
                <Image
                 src="https://files.catbox.moe/594962.png"
@@ -174,6 +172,34 @@ export default function LandingPage() {
           <p className="mt-12 font-headline text-aged-gold text-[10px] md:text-xs tracking-[8px] uppercase font-light opacity-50">
             ACESSO VITALÍCIO AO ACERVO
           </p>
+        </div>
+      </section>
+
+      {/* Seção 04 - Card de Benefícios (Estilo Referência Anexa) */}
+      <section className="bg-white py-20 px-6 flex items-center justify-center">
+        <div className="max-w-3xl w-full">
+          <div className="bg-white rounded-[40px] p-8 md:p-16 shadow-[0_0_80px_rgba(197,168,105,0.12)] border border-aged-gold/5 flex flex-col gap-10 relative overflow-hidden">
+            {/* Brilho suave de fundo similar à imagem */}
+            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full h-full bg-gradient-to-br from-aged-gold/5 via-transparent to-aged-gold/5 pointer-events-none"></div>
+            
+            <div className="relative z-10 flex gap-6 md:gap-8 items-start">
+              <div className="mt-1">
+                <Crown className="w-6 h-6 text-aged-gold" />
+              </div>
+              <p className="text-forest-green text-base md:text-lg font-medium leading-relaxed">
+                Acesso vitalício imediato à maior curadoria de decants do país, com envios exclusivos e suporte direto da nossa equipe de perfumistas.
+              </p>
+            </div>
+
+            <div className="relative z-10 flex gap-6 md:gap-8 items-start">
+              <div className="mt-1">
+                <Gem className="w-6 h-6 text-aged-gold" />
+              </div>
+              <p className="text-forest-green text-base md:text-lg font-medium leading-relaxed">
+                Enquanto a maioria consome o óbvio em prateleiras de shopping, aqui você domina fragrâncias raras, escalando seu repertório olfativo com clareza e autoridade real.
+              </p>
+            </div>
+          </div>
         </div>
       </section>
 
