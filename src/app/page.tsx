@@ -23,13 +23,13 @@ export default function LandingPage() {
     offset: ["start start", "end end"]
   });
 
-  // Transformações para o Envelope (Zoom)
-  // O zoom começa em 1x e vai até 10x para um efeito imersivo de "entrar" no envelope
-  const scale = useTransform(scrollYProgress, [0, 0.85], [1, 10]);
+  // Transformações para o Envelope (Zoom scrubbing)
+  // O envelope cresce de 1x para 8x enquanto o utilizador faz scroll
+  const scale = useTransform(scrollYProgress, [0, 0.8], [1, 8]);
   
-  // Opacidade e Blur para a transição suave para a próxima seção
-  const opacity = useTransform(scrollYProgress, [0.7, 0.95], [1, 0]);
-  const blur = useTransform(scrollYProgress, [0.8, 0.95], ["blur(0px)", "blur(20px)"]);
+  // Opacidade e Blur para a transição suave para a próxima seção no final do scroll
+  const opacity = useTransform(scrollYProgress, [0.7, 0.9], [1, 0]);
+  const blur = useTransform(scrollYProgress, [0.7, 0.9], ["blur(0px)", "blur(20px)"]);
 
   return (
     <div className="flex flex-col min-h-screen text-off-white selection:bg-aged-gold selection:text-forest-green overflow-x-hidden bg-forest-green">
@@ -86,40 +86,43 @@ export default function LandingPage() {
         </div>
       </section>
 
-      {/* Seção 02 - Convite Aristocrata com Scroll Pinning & Zoom */}
+      {/* Seção 02 - Convite Aristocrata com Scroll Pinning & Zoom Scrubbing */}
       <section 
         ref={invitationSectionRef}
         className="relative h-[600vh] bg-black"
       >
-        {/* Sticky container para travar o ecrã enquanto o scroll acontece */}
-        <div className="sticky top-0 h-screen w-full flex flex-col items-center justify-center overflow-hidden px-6">
+        {/* Container Sticky: Trava a tela enquanto o utilizador faz o scroll da seção de 600vh */}
+        <div className="sticky top-0 h-screen w-full flex items-center justify-center overflow-hidden">
           
-          {/* Headline e Subheadline: Mantêm-se estáticas em escala */}
-          <div className="text-center mb-16 z-20 pointer-events-none">
-            <h2 className="font-headline text-base md:text-xl font-light text-white uppercase tracking-[12px] mb-4">
-              CONVITE: SEJA UM ARISTOCRATA
-            </h2>
-            <p className="text-[9px] md:text-[11px] text-white/40 font-light tracking-[4px] uppercase">
-              Um convite exclusivo para membros exclusivos
-            </p>
-          </div>
+          <div className="relative flex flex-col items-center max-w-4xl w-full px-6">
+            
+            {/* Headline e Subheadline: Permanecem estáticas em escala e posição */}
+            <div className="text-center mb-12 z-20 pointer-events-none">
+              <h2 className="font-headline text-lg md:text-2xl font-light text-[#F5F5F0] uppercase tracking-[10px] mb-4">
+                CONVITE: SEJA UM ARISTOCRATA
+              </h2>
+              <p className="text-[10px] md:text-xs text-[#F5F5F0]/60 font-light tracking-[5px] uppercase">
+                Um convite exclusivo para membros exclusivos
+              </p>
+            </div>
 
-          {/* Envelope: O único elemento que sofre a escala (Zoom Scrubbing) */}
-          <motion.div 
-            style={{ scale, opacity, filter: blur }}
-            className="relative w-full max-w-2xl aspect-[1.4/1] z-10 origin-center"
-          >
-            {invitationImg && (
-              <Image
-                src={invitationImg.imageUrl}
-                alt="Convite Aristocrata Montalcino"
-                fill
-                className="object-contain"
-                priority
-                data-ai-hint="luxury invitation"
-              />
-            )}
-          </motion.div>
+            {/* Envelope: O único elemento que sofre a escala (Zoom Scrubbing) */}
+            <motion.div 
+              style={{ scale, opacity, filter: blur }}
+              className="relative w-full max-w-2xl aspect-[1.4/1] z-10 origin-center"
+            >
+              {invitationImg && (
+                <Image
+                  src={invitationImg.imageUrl}
+                  alt="Convite Aristocrata Montalcino"
+                  fill
+                  className="object-contain"
+                  priority
+                  data-ai-hint="luxury invitation"
+                />
+              )}
+            </motion.div>
+          </div>
         </div>
       </section>
 
