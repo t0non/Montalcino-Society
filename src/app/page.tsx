@@ -55,7 +55,7 @@ export default function LandingPage() {
     invitationSectionRef.current?.scrollIntoView({ behavior: 'smooth' });
   };
 
-  const fatButtonClasses = "group relative h-18 md:h-22 pl-14 md:pl-20 pr-12 md:pr-14 sharp-button font-headline font-bold uppercase tracking-[4px] text-sm md:text-lg transition-all duration-500 shadow-[0_20px_40px_rgba(0,0,0,0.3)] w-fit mx-auto overflow-visible";
+  const fatButtonClasses = "group relative h-18 md:h-22 pl-14 md:pl-20 pr-12 md:pr-14 sharp-button font-playfair italic font-semibold tracking-[2px] text-lg md:text-2xl transition-all duration-500 shadow-[0_20px_40px_rgba(0,0,0,0.3)] w-fit mx-auto overflow-visible";
   const sealClasses = "absolute -left-8 md:-left-12 z-10 w-20 h-20 md:w-28 md:h-28 transition-transform duration-500 group-hover:scale-110 drop-shadow-2xl pointer-events-none top-1/2 -translate-y-1/2";
 
   const FatButton = ({ children, className, onClick }: { children: React.ReactNode, className?: string, onClick?: () => void }) => (
@@ -101,7 +101,7 @@ export default function LandingPage() {
 
         <div className="relative z-10 w-full flex flex-col items-center justify-center max-w-5xl mx-auto text-center flex-1">
           {logoImg && (
-            <div className="relative w-20 h-20 md:w-32 md:h-32 mb-10 md:mb-16 animate-fade-in-up">
+            <div className="relative w-24 h-24 md:w-40 md:h-40 mb-10 md:mb-16 animate-fade-in-up">
               <Image
                 src={logoImg.imageUrl}
                 alt="Montalcino Society Logo"
