@@ -1,0 +1,23 @@
+
+{
+  "placeholderImages": [
+    {
+      "id": "hero-perfume",
+      "description": "Luxury perfume bottle on a dark marble surface",
+      "imageUrl": "https://picsum.photos/seed/montalcino-hero/1200/800",
+      "imageHint": "luxury perfume"
+    },
+    {
+      "id": "perfume-collection",
+      "description": "Minimalist collection of high-end fragrance vials",
+      "imageUrl": "https://picsum.photos/seed/montalcino-collection/800/600",
+      "imageHint": "fragrance collection"
+    },
+    {
+      "id": "lifestyle-luxury",
+      "description": "Sophisticated person in a forest green tailored suit",
+      "imageUrl": "https://picsum.photos/seed/montalcino-lifestyle/1000/1000",
+      "imageHint": "luxury lifestyle"
+    }
+  ]
+}
