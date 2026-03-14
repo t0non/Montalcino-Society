@@ -24,9 +24,12 @@ export default function LandingPage() {
   });
 
   // Transformações para o Envelope (Zoom scrubbing)
-  const scale = useTransform(scrollYProgress, [0, 0.85], [1, 15]);
+  const scale = useTransform(scrollYProgress, [0, 0.85], [1, 20]);
   const opacity = useTransform(scrollYProgress, [0.75, 0.95], [1, 0]);
-  const blur = useTransform(scrollYProgress, [0.8, 1], ["blur(0px)", "blur(40px)"]);
+  const blur = useTransform(scrollYProgress, [0.8, 1], ["blur(0px)", "blur(20px)"]);
+  
+  // Transição suave de fundo para casar com a próxima seção
+  const sectionBg = useTransform(scrollYProgress, [0.85, 1], ["#000000", "#C5A869"]);
 
   return (
     <div className="flex flex-col min-h-screen text-off-white selection:bg-aged-gold selection:text-forest-green overflow-x-hidden bg-forest-green">
@@ -86,11 +89,14 @@ export default function LandingPage() {
       {/* Seção 02 - Convite Aristocrata com Scroll Pinning & Zoom Scrubbing */}
       <section 
         ref={invitationSectionRef}
-        className="relative h-[300vh] bg-black z-30"
+        className="relative h-[300vh] z-30"
       >
-        <div className="sticky top-0 h-screen w-full flex flex-col items-center justify-center overflow-visible">
+        <motion.div 
+          style={{ backgroundColor: sectionBg }}
+          className="sticky top-0 h-screen w-full flex flex-col items-center justify-center overflow-hidden"
+        >
           
-          <div className="text-center z-20 pointer-events-none mb-16">
+          <div className="text-center z-20 pointer-events-none mb-16 absolute top-1/4">
             <h2 className="font-headline text-base md:text-lg font-light text-[#F5F5F0] uppercase tracking-[12px] mb-4">
               CONVITE: SEJA UM ARISTOCRATA
             </h2>
@@ -115,11 +121,11 @@ export default function LandingPage() {
               />
             )}
           </motion.div>
-        </div>
+        </motion.div>
       </section>
 
       {/* Seção 03 - Oferta Dourada - Aristocrata Club Style */}
-      <section className="relative bg-aged-gold py-24 md:py-32 px-6 flex flex-col items-center justify-center text-center overflow-hidden z-40">
+      <section className="relative bg-aged-gold py-24 md:py-32 px-6 flex flex-col items-center justify-center text-center overflow-hidden z-40 border-t border-forest-green/5">
         <div className="max-w-4xl w-full flex flex-col items-center">
           {logoImg && (
             <div className="relative w-32 h-16 mb-8 opacity-40 grayscale brightness-0">
