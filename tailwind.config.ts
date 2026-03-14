@@ -1,3 +1,4 @@
+
 import type {Config} from 'tailwindcss';
 
 export default {
@@ -12,6 +13,7 @@ export default {
       fontFamily: {
         body: ['Instrument Sans', 'sans-serif'],
         headline: ['Instrument Sans', 'sans-serif'],
+        playfair: ['Playfair Display', 'serif'],
         code: ['monospace'],
       },
       colors: {
