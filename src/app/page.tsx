@@ -167,7 +167,7 @@ export default function LandingPage() {
               />
             </div>
             <Button 
-              className="relative h-16 pl-14 pr-12 bg-forest-green hover:bg-[#2a3a2f] text-off-white sharp-button font-playfair italic font-medium text-lg tracking-[1px] transition-all duration-300 shadow-2xl"
+              className="relative h-16 pl-14 pr-12 bg-forest-green hover:bg-[#2a3a2f] text-off-white sharp-button font-headline font-bold text-sm uppercase tracking-[3px] transition-all duration-300 shadow-2xl"
             >
               Aceitar Convite
             </Button>
