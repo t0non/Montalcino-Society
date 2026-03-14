@@ -24,12 +24,15 @@ export default function LandingPage() {
   });
 
   // Transformações para o Envelope (Zoom scrubbing)
+  // Escala agressiva para preencher a tela
   const scale = useTransform(scrollYProgress, [0, 0.85], [1, 20]);
+  // Opacidade diminui conforme preenche a tela para revelar o fundo
   const opacity = useTransform(scrollYProgress, [0.75, 0.95], [1, 0]);
+  // Desfoque para suavizar a transição final
   const blur = useTransform(scrollYProgress, [0.8, 1], ["blur(0px)", "blur(20px)"]);
   
-  // Transição suave de fundo para casar com a próxima seção
-  const sectionBg = useTransform(scrollYProgress, [0.85, 1], ["#000000", "#C5A869"]);
+  // Transição de fundo do preto para o branco (White & Gold Style)
+  const sectionBg = useTransform(scrollYProgress, [0.85, 1], ["#000000", "#FFFFFF"]);
 
   return (
     <div className="flex flex-col min-h-screen text-off-white selection:bg-aged-gold selection:text-forest-green overflow-x-hidden bg-forest-green">
@@ -96,6 +99,7 @@ export default function LandingPage() {
           className="sticky top-0 h-screen w-full flex flex-col items-center justify-center overflow-hidden"
         >
           
+          {/* Headline Estática */}
           <div className="text-center z-20 pointer-events-none mb-16 absolute top-1/4">
             <h2 className="font-headline text-base md:text-lg font-light text-[#F5F5F0] uppercase tracking-[12px] mb-4">
               CONVITE: SEJA UM ARISTOCRATA
@@ -105,6 +109,7 @@ export default function LandingPage() {
             </p>
           </div>
 
+          {/* Envelope com Zoom (Scrubbing) */}
           <motion.div 
             style={{ scale, opacity, filter: blur }}
             className="relative w-full max-w-3xl z-10 origin-center flex items-center justify-center overflow-visible"
@@ -124,11 +129,11 @@ export default function LandingPage() {
         </motion.div>
       </section>
 
-      {/* Seção 03 - Oferta Dourada - Aristocrata Club Style */}
-      <section className="relative bg-aged-gold py-24 md:py-32 px-6 flex flex-col items-center justify-center text-center overflow-hidden z-40 border-t border-forest-green/5">
+      {/* Seção 03 - Oferta - Estilo White & Gold */}
+      <section className="relative bg-white py-24 md:py-32 px-6 flex flex-col items-center justify-center text-center overflow-hidden z-40 border-t border-aged-gold/10">
         <div className="max-w-4xl w-full flex flex-col items-center">
           {logoImg && (
-            <div className="relative w-32 h-16 mb-8 opacity-40 grayscale brightness-0">
+            <div className="relative w-32 h-16 mb-8">
               <Image
                 src={logoImg.imageUrl}
                 alt="Montalcino Logo"
@@ -138,20 +143,21 @@ export default function LandingPage() {
             </div>
           )}
 
-          <h2 className="font-headline text-forest-green text-xl md:text-3xl font-light tracking-[4px] uppercase mb-4 leading-tight max-w-2xl">
+          <h2 className="font-headline text-aged-gold text-xl md:text-3xl font-light tracking-[4px] uppercase mb-4 leading-tight max-w-2xl">
             A MAIOR SOCIEDADE DE ALTA PERFUMARIA DO BRASIL
           </h2>
 
-          <p className="text-[10px] md:text-xs text-forest-green/70 uppercase tracking-[2px] mb-4 italic">
+          <p className="text-[10px] md:text-xs text-aged-gold/70 uppercase tracking-[2px] mb-4 italic">
             Alguns terão essa assinatura na pele. A maioria só vai imaginar.
           </p>
 
           <div className="flex items-center gap-2 mb-10">
-            <span className="text-forest-green text-xl font-bold self-start mt-4 tracking-tighter">R$</span>
-            <span className="text-forest-green text-6xl md:text-9xl font-black tracking-tighter">INDEFINIDO</span>
+            <span className="text-aged-gold text-xl font-bold self-start mt-4 tracking-tighter">R$</span>
+            <span className="text-aged-gold text-6xl md:text-9xl font-black tracking-tighter">INDEFINIDO</span>
           </div>
 
           <div className="relative inline-flex items-center group">
+            {/* Selo de Cera Oficial */}
             <div className="absolute -left-12 z-10 w-24 h-24 transition-transform duration-500 group-hover:scale-110 drop-shadow-xl pointer-events-none">
                <Image
                 src="https://files.catbox.moe/594962.png"
@@ -167,7 +173,7 @@ export default function LandingPage() {
             </Button>
           </div>
 
-          <p className="mt-8 font-headline text-forest-green text-xs md:text-sm tracking-[6px] uppercase font-light opacity-60">
+          <p className="mt-8 font-headline text-aged-gold text-xs md:text-sm tracking-[6px] uppercase font-light opacity-60">
             ACESSO VITALÍCIO AO ACERVO
           </p>
         </div>
