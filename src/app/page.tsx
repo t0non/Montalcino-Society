@@ -37,7 +37,7 @@ export default function LandingPage() {
           {logoImg && (
             <div className={cn(
               "relative transition-all duration-700 group-hover:scale-105",
-              scrolled ? "w-32 h-32" : "w-64 h-64"
+              scrolled ? "w-24 h-24" : "w-48 h-48"
             )}>
               <Image
                 src={logoImg.imageUrl}
@@ -227,7 +227,7 @@ export default function LandingPage() {
       <footer className="py-24 px-6 border-t border-white/5 bg-forest-green flex flex-col items-center">
         <div className="max-w-6xl w-full flex flex-col items-center gap-12">
           {logoImg && (
-            <div className="relative w-40 h-40">
+            <div className="relative w-32 h-32">
               <Image
                 src={logoImg.imageUrl}
                 alt="Montalcino Society Logo"
