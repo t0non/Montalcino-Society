@@ -50,7 +50,7 @@ export default function LandingPage() {
 
         <div className="relative z-10 w-full flex flex-col items-center justify-center max-w-5xl mx-auto text-center">
           {logoImg && (
-            <div className="relative w-24 h-24 mb-4 animate-fade-in-up">
+            <div className="relative w-20 h-20 mb-6 animate-fade-in-up">
               <Image
                 src={logoImg.imageUrl}
                 alt="Montalcino Society Logo"
@@ -80,7 +80,7 @@ export default function LandingPage() {
         </div>
       </section>
 
-      {/* Seção 02 - Convite Aristocrata com Zoom Apenas na Imagem */}
+      {/* Seção 02 - Convite Aristocrata (Igual à referência) */}
       <section 
         ref={invitationSectionRef}
         className="relative h-[600vh] bg-black"
@@ -89,15 +89,15 @@ export default function LandingPage() {
           
           <motion.div 
             style={{ opacity, filter: blur }}
-            className="relative flex flex-col items-center w-full max-w-4xl z-10 origin-center pt-64"
+            className="relative flex flex-col items-center w-full max-w-4xl z-10 origin-center pt-32"
           >
-            {/* Texto Estático: Não escala no scroll */}
+            {/* Texto Estático: Exatamente como na imagem de referência */}
             <div className="text-center mb-12 pointer-events-none">
-              <h2 className="font-headline text-2xl md:text-5xl font-light text-white/90 uppercase tracking-[12px] mb-8">
+              <h2 className="font-headline text-2xl md:text-4xl lg:text-5xl font-light text-white/80 uppercase tracking-[6px] md:tracking-[10px] mb-4">
                 CONVITE: SEJA UM ARISTOCRATA
               </h2>
-              <p className="text-[10px] md:text-xs text-white/40 font-light uppercase tracking-[6px]">
-                RESERVADO EXCLUSIVAMENTE PARA MEMBROS SELECIONADOS
+              <p className="text-sm md:text-lg text-white/40 font-light tracking-wide">
+                Um convite exclusivo para membros exclusivos
               </p>
             </div>
 
