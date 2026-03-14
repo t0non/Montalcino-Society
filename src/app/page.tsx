@@ -47,7 +47,7 @@ export default function LandingPage() {
   const opacity = useTransform(scrollYProgress, [0.7, 0.9], [1, 0]);
   const blur = useTransform(scrollYProgress, [0.7, 0.9], ["blur(0px)", "blur(20px)"]);
   
-  // Transição de fundo: Começa no Verde Floresta do Hero, vai para Preto e termina em Branco
+  // Transição de fundo suave entre as seções
   const sectionBg = useTransform(
     scrollYProgress, 
     [0, 0.2, 0.8, 0.95], 
@@ -58,11 +58,15 @@ export default function LandingPage() {
     invitationSectionRef.current?.scrollIntoView({ behavior: 'smooth' });
   };
 
+  // Classe padrão para os botões "gordos" aristocráticos
+  const fatButtonClasses = "relative h-18 md:h-22 pl-14 md:pl-18 pr-12 md:pr-16 sharp-button font-playfair italic text-xl md:text-2xl transition-all duration-500 shadow-[0_20px_40px_rgba(0,0,0,0.3)]";
+  const sealClasses = "absolute -left-10 md:-left-14 z-10 w-20 h-20 md:w-28 md:h-28 transition-transform duration-500 group-hover:scale-110 drop-shadow-2xl pointer-events-none";
+
   return (
     <div className="flex flex-col min-h-screen text-off-white selection:bg-aged-gold selection:text-forest-green overflow-x-hidden bg-forest-green">
       
       {/* Hero Section */}
-      <section className="relative min-h-screen flex flex-col items-center justify-between py-16 md:py-24 px-6 overflow-hidden">
+      <section className="relative min-h-screen flex flex-col items-center justify-between py-24 md:py-32 px-6 overflow-hidden">
         <div className="absolute inset-0 z-0 opacity-25 pointer-events-none">
           {heroImg && (
             <Image
@@ -79,7 +83,7 @@ export default function LandingPage() {
 
         <div className="relative z-10 w-full flex flex-col items-center justify-center max-w-5xl mx-auto text-center">
           {logoImg && (
-            <div className="relative w-40 h-40 md:w-64 md:h-64 mb-12 animate-fade-in-up">
+            <div className="relative w-40 h-40 md:w-64 md:h-64 mb-16 animate-fade-in-up">
               <Image
                 src={logoImg.imageUrl}
                 alt="Montalcino Society Logo"
@@ -102,7 +106,7 @@ export default function LandingPage() {
             
             <div className="animate-fade-in-up animate-delay-3 pb-8">
               <div className="relative inline-flex items-center group">
-                <div className="absolute -left-10 md:-left-14 z-10 w-20 h-20 md:w-28 md:h-28 transition-transform duration-500 group-hover:scale-110 drop-shadow-2xl pointer-events-none">
+                <div className={sealClasses}>
                   <Image
                     src="https://files.catbox.moe/594962.png"
                     alt="Selo de Cera"
@@ -112,8 +116,7 @@ export default function LandingPage() {
                 </div>
                 <Button 
                   onClick={handleScrollToInvitation}
-                  size="lg" 
-                  className="relative h-18 md:h-22 pl-14 md:pl-18 pr-12 md:pr-16 bg-aged-gold hover:bg-[#b89a5e] text-forest-green sharp-button font-playfair italic text-xl md:text-2xl transition-all duration-500 shadow-[0_20px_40px_rgba(0,0,0,0.3)] border border-aged-gold/20"
+                  className={`${fatButtonClasses} bg-aged-gold hover:bg-[#b89a5e] text-forest-green`}
                 >
                   Solicitar meu Convite
                 </Button>
@@ -132,7 +135,6 @@ export default function LandingPage() {
           style={{ backgroundColor: sectionBg }}
           className="sticky top-0 h-screen w-full flex flex-col items-center justify-center overflow-hidden"
         >
-          
           {/* Headline Estática no Topo */}
           <div className="text-center z-20 pointer-events-none absolute top-[15%] md:top-[18%] px-6 w-full">
             <h2 className="font-headline text-sm md:text-lg font-light text-[#F5F5F0] uppercase tracking-[8px] md:tracking-[12px] mb-3">
@@ -191,7 +193,7 @@ export default function LandingPage() {
           </div>
 
           <div className="relative inline-flex items-center group">
-            <div className="absolute -left-10 md:-left-14 z-10 w-20 h-20 md:w-28 md:h-28 transition-transform duration-500 group-hover:scale-110 drop-shadow-2xl pointer-events-none">
+            <div className={sealClasses}>
                <Image
                 src="https://files.catbox.moe/594962.png"
                 alt="Selo de Cera"
@@ -200,7 +202,7 @@ export default function LandingPage() {
               />
             </div>
             <Button 
-              className="relative h-18 md:h-22 pl-14 md:pl-18 pr-12 md:pr-16 bg-forest-green hover:bg-[#2a3a2f] text-off-white sharp-button font-playfair italic text-xl md:text-2xl tracking-[1px] transition-all duration-300 shadow-[0_20px_40px_rgba(0,0,0,0.15)]"
+              className={`${fatButtonClasses} bg-forest-green hover:bg-[#2a3a2f] text-off-white`}
             >
               Aceitar Convite
             </Button>
@@ -308,7 +310,7 @@ export default function LandingPage() {
           </p>
 
           <div className="relative inline-flex items-center group">
-            <div className="absolute -left-10 md:-left-14 z-10 w-20 h-20 md:w-28 md:h-28 transition-transform duration-500 group-hover:scale-110 drop-shadow-2xl pointer-events-none">
+            <div className={sealClasses}>
                <Image
                 src="https://files.catbox.moe/594962.png"
                 alt="Selo de Cera"
@@ -317,7 +319,7 @@ export default function LandingPage() {
               />
             </div>
             <Button 
-              className="relative h-16 md:h-20 pl-12 md:pl-16 pr-10 md:pr-14 bg-white hover:bg-off-white text-black sharp-button font-playfair italic text-lg md:text-2xl transition-all duration-300 shadow-[0_0_40px_rgba(255,255,255,0.1)]"
+              className={`${fatButtonClasses} bg-white hover:bg-off-white text-black`}
             >
               Aceitar Convite
             </Button>
@@ -370,7 +372,7 @@ export default function LandingPage() {
               </p>
 
               <div className="relative inline-flex items-center group">
-                <div className="absolute -left-10 md:-left-14 z-10 w-20 h-20 md:w-28 md:h-28 transition-transform duration-500 group-hover:scale-110 drop-shadow-2xl pointer-events-none">
+                <div className={sealClasses}>
                    <Image
                     src="https://files.catbox.moe/594962.png"
                     alt="Selo de Cera"
@@ -379,7 +381,7 @@ export default function LandingPage() {
                   />
                 </div>
                 <Button 
-                  className="relative h-16 md:h-20 pl-12 md:pl-16 pr-10 md:pr-14 bg-white hover:bg-off-white text-black sharp-button font-playfair italic text-lg md:text-2xl transition-all duration-300 shadow-[0_0_40px_rgba(255,255,255,0.1)]"
+                  className={`${fatButtonClasses} bg-white hover:bg-off-white text-black`}
                 >
                   Aceitar Convite
                 </Button>
